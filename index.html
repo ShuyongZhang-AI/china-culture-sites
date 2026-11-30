@@ -4,9 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中国·名人文化地图</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <style>
   html, body { margin: 0; padding: 0; height: 100%; font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif; }
-  #map { position: absolute; inset: 0; width: 100%; height: 100vh; }
+  #map, #terrainMap { position: absolute; inset: 0; width: 100%; height: 100vh; }
+  #terrainMap { display: none; }
+  #terrainMap .maplibregl-ctrl-bottom-right { left: 320px; right: auto; bottom: 62px; }
+  @media (max-width: 960px) { #terrainMap .maplibregl-ctrl-bottom-right { left: 0; bottom: 0; } }
+  .terrain-note { position: absolute; z-index: 1001; top: 16px; right: 16px; max-width: 300px; padding: 8px 10px; border-radius: 8px; background: rgba(250,247,240,.96); border: 1px solid #d6c9b3; font: 12px/1.5 sans-serif; color: #5d5342; }
+  .terrain-note[hidden] { display: none; }
+  .ctrl button.mode { width: 72px; font-size: 12px; font-weight: bold; }
+  .ctrl button.mode[aria-pressed="true"] { background: #a93526; color: white; }
+  @media (max-width: 960px) { .terrain-note { top: 156px; left: 16px; right: auto; max-width: 185px; font-size: 11px; } }
 
   /* ---------- 页面加载状态 ---------- */
   #loader {
@@ -334,6 +343,8 @@
   <div style="margin-top:14px;font-size:13px;color:#7a6f5d;letter-spacing:2px;">加 载 中</div>
 </div>
 <div id="map"></div>
+<div id="terrainMap" aria-label="三维地形地图"></div>
+<div id="terrainNote" class="terrain-note" role="status" hidden></div>
 
 <div class="brand">
   <h1>中国<span class="dot">·</span>名人文化地图</h1>
@@ -365,6 +376,8 @@
 <div class="legend" id="legend"></div>
 
 <div class="ctrl" id="ctrl">
+  <button class="mode" id="mode2d" aria-pressed="true" onclick="switchMapMode('2d')">二维地图</button>
+  <button class="mode" id="mode3d" aria-pressed="false" onclick="switchMapMode('3d')">3D地形</button>
   <button title="放大" onclick="zoomBy(1)">＋</button>
   <button title="缩小" onclick="zoomBy(-1)">－</button>
   <button title="回到当前区域全览" onclick="overview()">⌂</button>
@@ -12355,15 +12368,15 @@ const PHOTOS = {
   "nx-yinchuan-haibao": [{"src": "images/photos/yinchuan-haibao.jpg", "cap": "海宝塔", "credit": "霧島聖 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:海宝塔.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "hun-nanyue-zhusheng": [{"src": "images/photos/nanyue-zhusheng.jpg", "cap": "祝圣寺大雄宝殿佛像", "credit": "Huangdan2060 · CC0", "source": "https://commons.wikimedia.org/wiki/File:Bhaisajyaguru_(right),_Gautama_Buddha_(middle)_and_Amitābha_(left),_Zhusheng_Temple_(Hunan).jpg", "license": "https://creativecommons.org/publicdomain/zero/1.0/"}],
   "tw-tainan-kaiyuan": [{"src": "images/photos/tainan-kaiyuan.jpg", "cap": "台南开元寺山门", "credit": "Pbdragonwang · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:臺南開元寺山門.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
-  "gx-nanning-guanyin": [{"src": "https://upload.wikimedia.org/wikipedia/commons/6/69/%E5%8D%97%E5%AE%81%E9%9D%92%E7%A7%80%E5%B1%B1_-_%E8%A7%82%E9%9F%B3%E7%A6%85%E5%AF%BA_-_2023-07-17_01.jpg", "cap": "南宁观音禅寺（外站图片）", "credit": "瑞丽江的河水 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:南宁青秀山_-_观音禅寺_-_2023-07-17_01.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
-  "gx-guiping-longhua": [{"src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Longhua_Temple_%28Guiping%29.jpg", "cap": "桂平西山龙华寺（外站图片）", "credit": "STW932 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Longhua_Temple_(Guiping).jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
-  "gx-guiping-xishian": [{"src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Xishi_Nunnery.jpg", "cap": "洗石庵主殿（外站图片）", "credit": "STW932 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Xishi_Nunnery.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
-  "gx-guigang-nanshansi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/4/40/Nanshan_Temple_Guigang_%281%29.jpg", "cap": "贵港南山寺（外站图片）", "credit": "STW932 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Nanshan_Temple_Guigang_(1).jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
-  "hainan-sanya-nanshansi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/6/60/%E4%B8%89%E4%BA%9A%E5%8D%97%E5%B1%B1%E5%AF%BA_-_panoramio_%281%29.jpg", "cap": "三亚南山寺（外站图片）", "credit": "江上清风1961 · CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File:三亚南山寺_-_panoramio_(1).jpg", "license": "https://creativecommons.org/licenses/by/3.0/"}],
+  "gx-nanning-guanyin": [{"src": "images/illustrations/temple-clipart.png", "cap": "南宁观音禅寺 · 剪贴画示意（非实景）", "credit": "AI生成 · 通用寺院剪贴画"}],
+  "gx-guiping-longhua": [{"src": "images/illustrations/temple-clipart.png", "cap": "桂平西山龙华寺 · 剪贴画示意（非实景）", "credit": "AI生成 · 通用寺院剪贴画"}],
+  "gx-guiping-xishian": [{"src": "images/illustrations/temple-clipart.png", "cap": "桂平洗石庵 · 剪贴画示意（非实景）", "credit": "AI生成 · 通用寺院剪贴画"}],
+  "gx-guigang-nanshansi": [{"src": "images/illustrations/temple-clipart.png", "cap": "贵港南山寺 · 剪贴画示意（非实景）", "credit": "AI生成 · 通用寺院剪贴画"}],
+  "hainan-sanya-nanshansi": [{"src": "images/illustrations/temple-clipart.png", "cap": "三亚南山寺 · 剪贴画示意（非实景）", "credit": "AI生成 · 通用寺院剪贴画"}],
   "hainan-haikou-tianhou": [{"src": "images/photos/haikou-tianhou.jpg", "cap": "海口天后宫入口", "credit": "JULIANISME · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Entrance_of_Haikou_Tianhou_Palace.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "sh-longhua": [{"src": "images/photos/shanghai-longhua-pagoda.jpg", "cap": "龙华塔（缩图）", "credit": "Corinne Launay · CC BY-SA 3.0 · 缩小", "source": "https://commons.wikimedia.org/wiki/File:Longhua_Pagoda.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "jl-banruosi": [{"src": "images/photos/changchun-banruo.jpg", "cap": "般若寺山门（缩图）", "credit": "HMGiovanniV · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shanmen,_Bore_Temple,_Changchun_April_2024.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
-  "ah-huachengsi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Huacheng_Temple_04.jpg", "cap": "化城寺山门（外站图片）", "credit": "WQL · CC0", "source": "https://commons.wikimedia.org/wiki/File:Huacheng_Temple_04.jpg", "license": "https://creativecommons.org/publicdomain/zero/1.0/"}],
+  "ah-huachengsi": [{"src": "images/illustrations/temple-clipart.png", "cap": "九华山化城寺 · 剪贴画示意（非实景）", "credit": "AI生成 · 通用寺院剪贴画"}],
   "hn-lushansi": [{"src": "images/photos/changsha-lushansi.jpg", "cap": "麓山寺山门（缩图）", "credit": "Huangdan2060 · CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shanmen_of_Lushan_Temple_20230904.jpg", "license": "https://creativecommons.org/licenses/by/4.0/"}],
   "gz-hongfusi": [{"src": "images/photos/guiyang-hongfu.jpg", "cap": "黔灵山弘福寺（缩图）", "credit": "Yhuo · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Hongfushi.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "nx-gaomiao": [{"src": "images/photos/zhongwei-gaomiao.jpg", "cap": "中卫高庙（缩图）", "credit": "w0zny · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Zhongwei_Temple_Gaomiao_IGP4694.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
@@ -12375,7 +12388,7 @@ const PHOTOS = {
   "fengguosi-yixian": [{"src": "images/photos/fengguosi-hall.jpg", "cap": "奉国寺辽代大雄殿（缩图）", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_2.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}, {"src": "images/photos/fengguosi-buddha.jpg", "cap": "大雄殿内佛像", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_3.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "beijing-baiyunguan": [{"src": "images/photos/baiyunguan.jpg", "cap": "白云观牌楼（缩图）", "credit": "Gene Zhang · CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:WhiteCloudpic1.jpg", "license": "https://creativecommons.org/licenses/by/2.0/"}],
   "wutai-foguangsi": [{"src": "images/photos/foguangsi.jpg", "cap": "佛光寺东大殿（缩图）", "credit": "Patrick20242023 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Foguang_temple.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
-  "suzhou-hanshansi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hanshan_bells-1.JPG", "cap": "寒山寺的钟", "credit": "Jonas Ericsson · CC BY 3.0（图片来自外站）", "source": "https://commons.wikimedia.org/wiki/File:Hanshan_bells-1.JPG", "license": "https://creativecommons.org/licenses/by/3.0/"}],
+  "suzhou-hanshansi": [{"src":"images/photos/hanshan-bells-thumb.jpg","cap":"寒山寺的钟（缩图）","credit":"Jonas Ericsson · CC BY 3.0 · 缩小","source":"https://commons.wikimedia.org/wiki/File:Hanshan_bells-1.JPG","license":"https://creativecommons.org/licenses/by/3.0/"}],
   "hangzhou-lingyinsi": [{"src": "images/photos/lingyinsi.jpg", "cap": "灵隐寺大雄宝殿", "credit": "Tyg728 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_Lingyin-Temple_20161003.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "tiantai-guoqingsi": [{"src": "images/photos/tiantai-guoqingsi.jpg", "cap": "天台国清寺", "credit": "Joshtinho · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Guoqingsi005r.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "lushan-donglinsi": [{"src": "images/photos/lushan-donglinsi.jpg", "cap": "庐山东林寺藏经阁（缩图）", "credit": "Gisling · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Donglin_temple_library.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
@@ -14502,6 +14515,7 @@ let activeFilter = 'all';
 let searchTerm = '';
 let selectedId = null;
 let regionKey = 'all';
+let viewMode = '2d';
 
 function inRegion(s) {
   return REGIONS[regionKey].provs.indexOf(s.prov) !== -1;
@@ -14541,7 +14555,7 @@ function fitRegion() {
   const b = REGIONS[regionKey].cn || regionBounds(regionKey);   // [[南,西],[北,东]]
   const s = b[0][0], w = b[0][1], n = b[1][0], e = b[1][1];
 
-  const el = document.getElementById('map');
+  const el = document.getElementById(viewMode === '3d' ? 'terrainMap' : 'map');
   const W = (el && el.clientWidth) || 0;
   const H = (el && el.clientHeight) || 0;
   if (!W || !H) return;                       // 容器还没尺寸，等事件再触发
@@ -14571,8 +14585,8 @@ function fitRegion() {
   const dLng = (panelRight / 2) / pxPerDeg;
 
   try {
-    map.setZoom(z);
-    map.setCenter(new TMap.LatLng(lat, lngC - dLng));
+    if (viewMode === '3d') terrainFit(lat, lngC - dLng, z);
+    else { map.setZoom(z); map.setCenter(new TMap.LatLng(lat, lngC - dLng)); }
     lastFitW = W; lastFitH = H;
   } catch (err) { /* 视野异常时保留当前视野 */ }
 }
@@ -14612,7 +14626,7 @@ function updateHeader() {
     ? '全 国 · ' + r.provs.length + ' 省市'
     : r.provs.map(function (p) { return PROVS[p].replace(/\s/g, ''); }).join(' / ');
   document.querySelector('.brand p').textContent = names + ' —— 名人文化地点 ' + visibleSites().length + ' 处';
-  document.getElementById('credit').textContent = '底图 © 腾讯位置服务 · 已收录 ' + SITES.length + ' 处';
+  document.getElementById('credit').textContent = (viewMode === '3d' ? '三维地形 · OpenStreetMap / Mapzen' : '底图 © 腾讯位置服务') + ' · 已收录 ' + SITES.length + ' 处';
 }
 
 function setSearch(v) {
@@ -14629,7 +14643,7 @@ function setSearch(v) {
 /* 图钉的类别批注：放大到 10 级以上或选中时显示，避免低视野挤成一片 */
 function showPinText() {
   let z = 10;
-  try { z = map.getZoom(); } catch (e) {}
+  try { z = viewMode === '3d' ? terrainZoom() : map.getZoom(); } catch (e) {}
   return z >= 10;
 }
 
@@ -14639,6 +14653,7 @@ function rebuildMarkers() {
   const vis = visibleSites();
   const txt = showPinText();
   lastTextState = txt;
+  if (viewMode === '3d') updateTerrainSites();
   markerLayer.setGeometries(vis.map(function (s) {
     const sel = s.id === selectedId;
     return {
@@ -14653,7 +14668,7 @@ function rebuildMarkers() {
 /* 地名标签：低缩放级别隐藏，放大到 10 级以上或选中时显示，避免拥挤 */
 function rebuildLabels() {
   let z = 10;
-  try { z = map.getZoom(); } catch (e) {}
+  try { z = viewMode === '3d' ? terrainZoom() : map.getZoom(); } catch (e) {}
   const vis = visibleSites().filter(function (s) {
     return s.id === selectedId || z >= 10;
   });
@@ -14951,7 +14966,8 @@ function selectSite(id, fly) {
   renderDetail(id);
   const s = SITES.find(function (x) { return x.id === id; });
   if (s && fly !== false) {
-    flyTo(new TMap.LatLng(s.lat, s.lng), 12);
+    if (viewMode === '3d') terrainFlyTo(s, 12);
+    else flyTo(new TMap.LatLng(s.lat, s.lng), 12);
   }
 }
 
@@ -15017,7 +15033,7 @@ function setFilter(k) {
 }
 
 function zoomBy(d) {
-  try { map.setZoom(map.getZoom() + d); } catch (e) {}
+  try { if (viewMode === '3d') terrainChangeZoom(d); else map.setZoom(map.getZoom() + d); } catch (e) {}
 }
 
 function overview() {
@@ -15094,5 +15110,7 @@ window.addEventListener('load', function () {
   }, 700);
 });
 </script>
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script src="terrain.js"></script>
 </body>
 </html>

@@ -24,11 +24,10 @@ for (const id of added) {
   assert(site.desc.join('').includes('资料：'), id);
   assert(photos[id]?.length, id);
   for (const photo of photos[id]) {
-    assert(photo.credit && photo.source?.startsWith('https://commons.wikimedia.org/wiki/File:') && photo.license?.startsWith('https://creativecommons.org/licenses/'), id);
-    if (photo.src.startsWith('images/photos/')) {
-      const image = fs.readFileSync(photo.src);
-      assert.equal(image.subarray(0, 3).toString('hex'), 'ffd8ff', id);
-    } else assert(photo.src.startsWith('https://upload.wikimedia.org/'), id);
+    assert(photo.src.startsWith('images/') && fs.existsSync(photo.src), id);
+    assert(photo.credit, id);
+    if (photo.src.includes('clipart')) assert(photo.cap.includes('示意') && photo.cap.includes('非实景'), id);
+    else assert(photo.source?.startsWith('https://commons.wikimedia.org/wiki/File:') && photo.license, id);
   }
 }
 for (const id of ['gx-nanning-guanyin', 'hainan-dingan-yuchan', 'hainan-wanning-chaoyin']) {
@@ -45,7 +44,7 @@ for (const [id, hash] of [['hainan-haikou-tianhou','7f516028e88ca98de6e8ae540542
   assert(photo.credit && photo.source && photo.license);
   assert.equal(crypto.createHash('sha1').update(fs.readFileSync(photo.src)).digest('hex'), hash, id);
 }
-assert(photos['gx-nanning-guanyin'][0].source.includes('commons.wikimedia.org/wiki/File:'));
+assert(photos['gx-nanning-guanyin'][0].cap.includes('非实景'));
 assert.equal(data.SITES.find(s => s.id === 'hainan-nanshan').cat, 'culture');
 assert.notEqual(data.SITES.find(s => s.id === 'hainan-nanshan').lat, data.SITES.find(s => s.id === 'hainan-sanya-nanshansi').lat);
 for (const id of ['xj-aitigaer','qh-dongguan','yn-cizhong','gs-mogao']) assert.notEqual(data.SITES.find(s=>s.id===id).cat, 'temple', id);
@@ -73,5 +72,16 @@ for (const [id, hash] of [
 ]) assert.equal(crypto.createHash('sha1').update(fs.readFileSync(photos[id][0].src)).digest('hex'), hash, id);
 assert(photos['ln-shenyang-cien'][0].cap.includes('缩图'));
 assert(photos['sh-longhua'][0].src.startsWith('images/photos/') && photos['sh-longhua'][0].cap.includes('缩图'));
-assert(photos['ah-huachengsi'][0].src.startsWith('https://upload.wikimedia.org/'));
+assert(photos['ah-huachengsi'][0].cap.includes('非实景'));
+// All site photos, artwork and custom illustrations must be local and exist.
+function localImage(id, src) {
+  if (!src) return;
+  assert(!/^(?:https?:)?\/\//i.test(src), `${id}: external image ${src}`);
+  if (!src.startsWith('data:')) assert(fs.existsSync(src), `${id}: missing ${src}`);
+}
+for (const site of data.SITES) {
+  localImage(site.id, site.img);
+  for (const work of site.works || []) localImage(site.id, work.src);
+}
+for (const [id, list] of Object.entries(photos)) for (const photo of list) localImage(id, photo.src);
 console.log(`OK: ${data.SITES.length} sites, ${data.SITES.filter(s=>s.cat==='temple').length} temples, 34 individual regions`);
