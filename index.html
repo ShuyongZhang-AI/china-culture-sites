@@ -380,6 +380,228 @@ const CATS = {
 };
 
 const SITES = [
+  /* 宗教建筑补充：公开坐标近似转换为腾讯底图坐标；台湾沿用原坐标 */
+  {
+    "id": "fengguosi-yixian",
+    "prov": "liaoning",
+    "name": "义县奉国寺",
+    "person": "辽圣宗耶律隆绪 · 梁思成",
+    "role": "辽代寺院 · 建筑史研究",
+    "city": "辽宁 · 锦州",
+    "address": "锦州市义县东街18号（位置为近似标注）",
+    "lat": 41.544944,
+    "lng": 121.248282,
+    "desc": [
+      "奉国寺始建于辽开泰九年（1020），初名咸熙寺，后称奉国寺，因殿内供奉过去七佛又称大佛寺。现存大雄殿是辽代木构遗存，面阔九间、单檐庑殿顶，梁架、斗拱和彩画与殿内辽代七佛彩塑相映成辉。清代又续建无量殿、钟亭等；不能将今天全寺建筑都视作辽代原构。1961年列入第一批全国重点文物保护单位。",
+      "寺院创建于辽圣宗耶律隆绪在位时期，关于其为纪念母亲萧太后而建有地方传说，不宜当作已证实的建寺动机。建筑学家梁思成在《中国建筑史》中高度评价大殿；资料显示他未曾亲赴奉国寺实测，其论述参考了前人的调查资料。",
+      "资料：<a href=\"https://www.chinanews.com.cn/gn/news/2007/06-06/951974.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">寺院与建筑介绍</a> · <a href=\"https://m.thepaper.cn/newsDetail_forward_27813085\" target=\"_blank\" rel=\"noopener noreferrer\">文物保护报道</a>。"
+    ],
+    "hl": [
+      "辽代大雄殿木构与建筑彩画",
+      "过去七佛辽代彩塑",
+      "清代无量殿与钟亭"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "beijing-baiyunguan",
+    "prov": "beijing",
+    "name": "北京白云观",
+    "person": "丘处机（1148—1227）",
+    "role": "全真道道士 · 长春真人",
+    "city": "北京 · 西城",
+    "address": "北京市西城区白云观街9号（位置为近似标注）",
+    "lat": 39.90023,
+    "lng": 116.344156,
+    "desc": [
+      "白云观是全真道的重要祖庭和龙门派祖庭，前身与北京天长观、长春宫的历史相关。现存建筑经明清等多次修建，中轴线上有山门、灵官殿、玉皇殿和丘祖殿等，院落层层递进。",
+      "丘处机号长春子，曾西行拜见成吉思汗，回北京后居长春宫，1227年卒于此。后人围绕其葬所兴建白云观，丘祖殿是纪念他的场所；不能把后建白云观直接说成其逝世时的名称。资料：<a href=\"https://zh.wikipedia.org/wiki/白云观\" target=\"_blank\" rel=\"noopener noreferrer\">白云观沿革</a>。"
+    ],
+    "hl": [
+      "全真道龙门派祖庭",
+      "丘祖殿与传统道观院落",
+      "明清以来多次修葺"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "wutai-foguangsi",
+    "prov": "shanxi",
+    "name": "五台佛光寺",
+    "person": "梁思成 · 林徽因 · 宁公遇",
+    "role": "唐代木构 · 建筑考察",
+    "city": "山西 · 忻州",
+    "address": "忻州市五台县豆村镇佛光村（位置为近似标注）",
+    "lat": 38.870102,
+    "lng": 113.394811,
+    "desc": [
+      "佛光寺依山筑台，东大殿建于唐大中十一年（857），保有唐代木构、彩塑、壁画与墨书题记；文殊殿则为金代建筑，寺中各殿并非全部建于唐代。",
+      "1937年梁思成、林徽因、莫宗江等考察测绘佛光寺，结合殿内题记与经幢确定东大殿年代。题记中的女施主宁公遇与唐代重建有关，她的名字也让后人看见古建筑的营建者与捐助者。资料：<a href=\"https://zh.wikipedia.org/wiki/佛光寺_(五台)\" target=\"_blank\" rel=\"noopener noreferrer\">佛光寺及考察史</a>；<a href=\"https://commons.wikimedia.org/wiki/File:Wutai_Foguang_Si_2013.08.28_11-20-30.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">带坐标的寺内照片</a>。"
+    ],
+    "hl": [
+      "唐代东大殿与题记",
+      "金代文殊殿",
+      "梁思成、林徽因等人的古建考察"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "suzhou-hanshansi",
+    "prov": "jiangsu",
+    "name": "苏州寒山寺",
+    "person": "张继（唐代诗人）",
+    "role": "《枫桥夜泊》 · 姑苏钟声",
+    "city": "江苏 · 苏州",
+    "address": "苏州市姑苏区枫桥路寒山寺（位置为近似标注）",
+    "lat": 31.31023,
+    "lng": 120.56902,
+    "desc": [
+      "寒山寺位于苏州古运河畔，传为六朝时创建，历代屡毁屡修，今日所见殿宇经过后世重建和整修。寺院与枫桥、古运河构成苏州西郊的历史景观。",
+      "唐代诗人张继的《枫桥夜泊》写到“姑苏城外寒山寺，夜半钟声到客船”，诗中是客船上听见钟声，并不能据此断言诗人进过寺。寒山、拾得与寺名的联系则有传统传说。资料：<a href=\"https://zh.wikipedia.org/wiki/寒山寺\" target=\"_blank\" rel=\"noopener noreferrer\">寺院沿革</a>。"
+    ],
+    "hl": [
+      "古运河与枫桥",
+      "《枫桥夜泊》与钟声",
+      "历代重建的寺院"
+    ],
+    "writings": [
+      {
+        "title": "枫桥夜泊",
+        "type": "唐诗 · 张继",
+        "classical": "月落乌啼霜满天，江枫渔火对愁眠。<br>姑苏城外寒山寺，夜半钟声到客船。",
+        "vernacular": "月已落下，乌鸦啼叫，寒霜似乎弥漫夜空；江边枫树与渔船灯火伴着我，愁思中难以入眠。姑苏城外寒山寺的钟声，在深夜传到了客船。",
+        "analysis": "由视觉、听觉和旅愁层层展开，钟声将枫桥夜泊与城外寺院联系起来。",
+        "source": "https://zh.wikipedia.org/wiki/寒山寺"
+      }
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "hangzhou-lingyinsi",
+    "prov": "zhejiang",
+    "name": "杭州灵隐寺",
+    "person": "道济（济公） · 普济",
+    "role": "南宋僧人 · 禅宗文献",
+    "city": "浙江 · 杭州",
+    "address": "杭州市西湖区灵隐路法云弄1号（位置为近似标注）",
+    "lat": 30.240507,
+    "lng": 120.10148,
+    "desc": [
+      "灵隐寺又称云林禅寺，传统记载始建于东晋，位于飞来峰与北高峰之间。古寺历经兴废，现今殿宇经过不同时期的重建与修缮；附近飞来峰保存丰富的摩崖造像。",
+      "南宋僧人道济（济公）与灵隐寺修行传统相关，民间小说中降妖济世的神异故事属于文学和信仰传说。南宋僧普济在灵隐寺编纂禅宗文献《五灯会元》。资料：<a href=\"https://zh.wikipedia.org/wiki/灵隐寺\" target=\"_blank\" rel=\"noopener noreferrer\">寺史与建筑</a>。"
+    ],
+    "hl": [
+      "大雄宝殿与禅院",
+      "飞来峰摩崖造像",
+      "济公传说与《五灯会元》"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "tiantai-guoqingsi",
+    "prov": "zhejiang",
+    "name": "天台国清寺",
+    "person": "智顗 · 最澄",
+    "role": "天台宗 · 中日佛教交流",
+    "city": "浙江 · 台州",
+    "address": "台州市天台县天台山国清景区（位置为近似标注）",
+    "lat": 29.170736,
+    "lng": 121.047332,
+    "desc": [
+      "国清寺位于天台山麓，始建于隋开皇十八年（598），是天台宗重要祖庭。寺院依山展开，现存主要建筑经清代重修，隋塔位于寺院附近，不应把所有殿宇都说成隋代原构。",
+      "天台宗的代表人物智顗（智者大师）于寺建成前去世，弟子依其规划兴建寺院。日本僧最澄在天台山求法，回国后传播天台教义，国清寺因此也是中日佛教交流的重要地点。资料：<a href=\"https://zh.wikipedia.org/wiki/國清寺\" target=\"_blank\" rel=\"noopener noreferrer\">国清寺与天台宗</a>。"
+    ],
+    "hl": [
+      "天台宗祖庭",
+      "清代重修殿宇与附近隋塔",
+      "最澄与中日佛教交流"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "lushan-donglinsi",
+    "prov": "jiangxi",
+    "name": "庐山东林寺",
+    "person": "慧远（334—416）",
+    "role": "东晋高僧 · 净土信仰",
+    "city": "江西 · 九江",
+    "address": "九江市庐山西北麓东林寺（位置为近似标注；并非东林大佛景区）",
+    "lat": 29.598383,
+    "lng": 115.949038,
+    "desc": [
+      "东林寺位于庐山西北麓，东晋时由慧远创建，历代屡经兴废与重修。寺中殿堂、藏经楼和莲池组成山麓佛寺景观，此处与另址的东林大佛景区不是同一位置。",
+      "慧远长期居于庐山，与僧俗同修念佛，是中国佛教净土信仰发展中的重要人物。后世流传的“虎溪三笑”等故事具有传说色彩，不宜作为可靠会面记录。资料：<a href=\"https://zh.wikipedia.org/wiki/东林寺\" target=\"_blank\" rel=\"noopener noreferrer\">东林寺史</a>。"
+    ],
+    "hl": [
+      "庐山西北麓古寺",
+      "慧远与净土信仰",
+      "殿堂与藏经楼"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "dangyang-yuquansi",
+    "prov": "hubei",
+    "name": "当阳玉泉寺",
+    "person": "智顗（538—597） · 神秀",
+    "role": "天台宗 · 禅宗",
+    "city": "湖北 · 宜昌",
+    "address": "宜昌市当阳市玉泉山风景区（依据寺内照片定位，属近似位置）",
+    "lat": 30.786915,
+    "lng": 111.68682,
+    "desc": [
+      "玉泉寺坐落于当阳玉泉山，隋代兴建，历代修葺；寺院及附近北宋铁塔同为重要文物，山门、殿堂与塔见证佛教和建筑的长期传承。",
+      "天台宗大师智顗曾在此讲授《法华玄义》《摩诃止观》，唐代禅僧神秀也曾在玉泉寺弘法。寺址坐标以两张带定位实景照片附近为参考；百科所列坐标与照片相差数公里，故本图仅作近似定位。资料：<a href=\"https://zh.wikipedia.org/wiki/玉泉寺_(当阳市)\" target=\"_blank\" rel=\"noopener noreferrer\">寺院沿革</a> · <a href=\"https://commons.wikimedia.org/wiki/File:Yuquan_Temple_(Dangyang)_02.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">定位照片</a>。"
+    ],
+    "hl": [
+      "玉泉山寺院与宋代铁塔",
+      "智顗讲经之地",
+      "神秀弘扬禅法"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "wudang-zixiaogong",
+    "prov": "hubei",
+    "name": "武当山紫霄宫",
+    "person": "鲁大宥 · 汪真常 · 明成祖",
+    "role": "道教宫观 · 元明营建",
+    "city": "湖北 · 十堰",
+    "address": "十堰市丹江口市武当山紫霄宫景区（位置为近似标注）",
+    "lat": 32.424543,
+    "lng": 111.028136,
+    "desc": [
+      "紫霄宫是武当山重要道教宫观，传统记载始建于宋，元代重建，明永乐年间奉旨重建。宫观依山布局，龙虎殿、碑亭、紫霄殿等逐级展开，主殿重檐高台，供奉真武。",
+      "元代道士鲁大宥、汪真常参与重建；明成祖朱棣在永乐年间推动武当山宫观营建。关于张三丰与武当的故事流传甚广，但具体人物与宫观关系应区别史料和传说。资料：<a href=\"https://zh.wikipedia.org/wiki/紫霄宮\" target=\"_blank\" rel=\"noopener noreferrer\">紫霄宫沿革</a>。"
+    ],
+    "hl": [
+      "武当山道教宫观",
+      "紫霄殿与层叠台基",
+      "元明营建与真武信仰"
+    ],
+    "cat": "culture"
+  },
+  {
+    "id": "taipei-longshansi",
+    "prov": "taiwan",
+    "name": "台北艋舺龙山寺",
+    "person": "黄典谟 · 廖石成",
+    "role": "艋舺商人 · 传统匠师",
+    "city": "台湾 · 台北",
+    "address": "台北市万华区广州街211号（位置为近似标注）",
+    "lat": 25.037347,
+    "lng": 121.499893,
+    "desc": [
+      "艋舺龙山寺1738年动工，由泉州移民共同营建，主祀观音，后殿亦供奉妈祖等神明。寺院历经地震、战争及多次重建，今日可见三川殿、正殿、后殿与精细的石雕、木雕和彩绘。",
+      "地方商人黄典谟参与倡建募资；传统匠师廖石成参与20世纪寺院重建。寺院兼具信仰与社区公共空间的历史意义。资料：<a href=\"https://nchdb.boch.gov.tw/assets/overview/monument/20181206000001\" target=\"_blank\" rel=\"noopener noreferrer\">文化资产登记</a> · <a href=\"https://zh.wikipedia.org/wiki/艋舺龍山寺\" target=\"_blank\" rel=\"noopener noreferrer\">寺院历史</a>。"
+    ],
+    "hl": [
+      "艋舺移民与地方信仰",
+      "三川殿、正殿和后殿",
+      "石雕木雕与传统匠艺"
+    ],
+    "cat": "culture"
+  },
   /* ================= 上海市 ================= */
   {
     id: 'luxun-shanghai', prov: 'shanghai', cat: 'memorial',
@@ -11640,6 +11862,16 @@ const MODERN_WRITING_KEYS = {
 /* ================= 实景照片（维基共享资源，构建脚本注入） ================= */
 /* ==PHOTOS-START== */
 const PHOTOS = {
+  "fengguosi-yixian": [{"src": "images/photos/fengguosi-hall.jpg", "cap": "奉国寺辽代大雄殿（缩图）", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_2.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}, {"src": "images/photos/fengguosi-buddha.jpg", "cap": "大雄殿内佛像", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_3.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
+  "beijing-baiyunguan": [{"src": "images/photos/baiyunguan.jpg", "cap": "白云观牌楼（缩图）", "credit": "Gene Zhang · CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:WhiteCloudpic1.jpg", "license": "https://creativecommons.org/licenses/by/2.0/"}],
+  "wutai-foguangsi": [{"src": "images/photos/foguangsi.jpg", "cap": "佛光寺东大殿（缩图）", "credit": "Patrick20242023 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Foguang_temple.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "suzhou-hanshansi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hanshan_bells-1.JPG", "cap": "寒山寺的钟", "credit": "Jonas Ericsson · CC BY 3.0（图片来自外站）", "source": "https://commons.wikimedia.org/wiki/File:Hanshan_bells-1.JPG", "license": "https://creativecommons.org/licenses/by/3.0/"}],
+  "hangzhou-lingyinsi": [{"src": "images/photos/lingyinsi.jpg", "cap": "灵隐寺大雄宝殿", "credit": "Tyg728 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Hangzhou_Lingyin-Temple_20161003.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "tiantai-guoqingsi": [{"src": "images/photos/tiantai-guoqingsi.jpg", "cap": "天台国清寺", "credit": "Joshtinho · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Guoqingsi005r.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
+  "lushan-donglinsi": [{"src": "images/photos/lushan-donglinsi.jpg", "cap": "庐山东林寺藏经阁（缩图）", "credit": "Gisling · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Donglin_temple_library.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
+  "dangyang-yuquansi": [{"src": "images/photos/dangyang-yuquansi.jpg", "cap": "当阳玉泉寺（缩图）", "credit": "Fxqf · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Yuquan_Temple_(Dangyang)_02.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "wudang-zixiaogong": [{"src": "images/photos/wudang-zixiaogong.jpg", "cap": "武当山紫霄宫（缩图）", "credit": "Gisling · CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File:紫霄宮.JPG", "license": "https://creativecommons.org/licenses/by/3.0/"}],
+  "taipei-longshansi": [{"src": "images/photos/taipei-longshansi.jpg", "cap": "艋舺龙山寺（缩图）", "credit": "Supanut Arunoprayote · CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Bangka_Lungshan_Temple_07.23.jpg", "license": "https://creativecommons.org/licenses/by/4.0/"}],
   "shenzengzhi-residence": [
     {src:"images/photos/shenzengzhi-residence.jpg",cap:"故居第一进驾浮阁（2013年，缩图）",credit:"猫猫的日记本 · CC BY-SA 3.0",source:"https://commons.wikimedia.org/wiki/File:Former_Residence_of_Shen_Cengzhi_03_2013-11.JPG",license:"https://creativecommons.org/licenses/by-sa/3.0/"},
     {src:"images/photos/shenzengzhi-residence-exterior.jpg",cap:"故居第一进外侧（2013年）",credit:"猫猫的日记本 · CC BY-SA 3.0",source:"https://commons.wikimedia.org/wiki/File:Former_Residence_of_Shen_Cengzhi_06_2013-11.JPG",license:"https://creativecommons.org/licenses/by-sa/3.0/"},
