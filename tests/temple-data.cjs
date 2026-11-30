@@ -51,4 +51,27 @@ assert.notEqual(data.SITES.find(s => s.id === 'hainan-nanshan').lat, data.SITES.
 for (const id of ['xj-aitigaer','qh-dongguan','yn-cizhong','gs-mogao']) assert.notEqual(data.SITES.find(s=>s.id===id).cat, 'temple', id);
 assert(html.includes("temple: '寺观'"));
 assert(html.includes('.tag.temple'));
+
+for (const [id, prov, lat, lng] of [
+  ['ln-shenyang-cien','liaoning',41.785838,123.467599],
+  ['nx-yinchuan-haibao','ningxia',38.491448,106.281611],
+  ['hun-nanyue-zhusheng','hunan',27.242764,112.737556],
+  ['tw-tainan-kaiyuan','taiwan',23.01187,120.22282],
+]) {
+  const site = data.SITES.find(s => s.id === id);
+  assert(site && site.prov === prov && site.cat === 'temple' && site.address.includes('近似'), id);
+  assert.deepEqual([site.lat, site.lng], [lat, lng], id);
+  assert(site.desc.join('').includes('资料：'), id);
+  const photo = photos[id][0];
+  assert(photo.src.startsWith('images/photos/') && photo.source.includes('commons.wikimedia.org/wiki/File:') && photo.credit && photo.license, id);
+  assert.equal(fs.readFileSync(photo.src).subarray(0,3).toString('hex'), 'ffd8ff', id);
+}
+for (const [id, hash] of [
+  ['nx-yinchuan-haibao','b4cd97d83008a7089b898758c05159bdf42395ae'],
+  ['hun-nanyue-zhusheng','12156601a641df90be6cc50f688f2be17fde53bd'],
+  ['tw-tainan-kaiyuan','7500e17586f35582a3b0ca758103562f36d50aae'],
+]) assert.equal(crypto.createHash('sha1').update(fs.readFileSync(photos[id][0].src)).digest('hex'), hash, id);
+assert(photos['ln-shenyang-cien'][0].cap.includes('缩图'));
+assert(photos['sh-longhua'][0].src.startsWith('images/photos/') && photos['sh-longhua'][0].cap.includes('缩图'));
+assert(photos['ah-huachengsi'][0].src.startsWith('https://upload.wikimedia.org/'));
 console.log(`OK: ${data.SITES.length} sites, ${data.SITES.filter(s=>s.cat==='temple').length} temples, 34 individual regions`);
