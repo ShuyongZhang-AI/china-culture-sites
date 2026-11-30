@@ -172,6 +172,7 @@
   .tag.memorial { background: #a93526; }
   .tag.tomb { background: #3f5d4e; }
   .tag.culture { background: #2f6d8c; }
+  .tag.temple { background: #8854a3; }
   .tag.plain { background: #8a7f68; }
   .detail h2 { margin: 0 0 6px; font-size: 22px; color: #2b2620; letter-spacing: 1px; }
   .detail .person {
@@ -377,9 +378,242 @@ const CATS = {
   memorial: { label: '纪念馆·故居', color: '#a93526' },
   tomb:     { label: '墓地·陵园', color: '#3f5d4e' },
   culture:  { label: '文化场所',   color: '#2f6d8c' },
+  temple:   { label: '寺庙·道观', color: '#8854a3' },
 };
 
 const SITES = [
+  /* 寺观补遗：大陆公开坐标转换为腾讯底图坐标，位置均为近似 */
+  {
+    "id": "sh-longhua",
+    "prov": "shanghai",
+    "cat": "temple",
+    "name": "上海龙华寺",
+    "person": "韬明 · 明旸",
+    "role": "佛教寺院 · 龙华塔",
+    "city": "上海 · 徐汇",
+    "address": "徐汇区龙华路龙华寺（位置为近似标注）",
+    "lat": 31.170742,
+    "lng": 121.455844,
+    "desc": [
+      "龙华寺相传创于三国，历代屡毁屡建，现存寺院建筑主要经清光绪年间修复。寺外龙华塔的现存结构可追溯至北宋，也历经整修。",
+      "清顺治年间禅师韬明任住持；近现代明旸法师曾任龙华寺方丈。寺院与当地龙华庙会、钟声习俗相联系。 资料：<a href=\"https://zh.wikipedia.org/wiki/龙华寺_(上海)\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "龙华塔与寺院",
+      "清代重修",
+      "龙华庙会"
+    ]
+  },
+  {
+    "id": "jl-banruosi",
+    "prov": "jilin",
+    "cat": "temple",
+    "name": "长春护国般若寺",
+    "person": "倓虚 · 澍培",
+    "role": "近代佛教 · 天台宗",
+    "city": "吉林 · 长春",
+    "address": "长春市南关区长春大街（山门附近）（位置为近似标注）",
+    "lat": 43.890829,
+    "lng": 125.335049,
+    "desc": [
+      "般若寺因倓虚法师在长春讲《金刚般若经》等而得名。早期寺址与现址不同，后来迁建，现址山门、天王殿、大雄宝殿、藏经楼等1936年相继落成。",
+      "倓虚参与倡建，弟子澍培接续建寺并担任住持。标注依据山门照片的拍摄位置，仅作近似参考。 资料：<a href=\"https://zh.wikipedia.org/wiki/护国般若寺\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "倓虚讲经与寺名",
+      "近代迁址重建",
+      "山门与大雄宝殿"
+    ]
+  },
+  {
+    "id": "ah-huachengsi",
+    "prov": "anhui",
+    "cat": "temple",
+    "name": "九华山化城寺",
+    "person": "金乔觉",
+    "role": "九华山 · 地藏信仰",
+    "city": "安徽 · 池州",
+    "address": "青阳县九华山九华街（位置为近似标注）",
+    "lat": 30.478439,
+    "lng": 117.802653,
+    "desc": [
+      "化城寺位于九华山，是九华山重要古寺。寺名出自《法华经》，院落经明清多次修葺；藏经楼等建筑体现长期营建的历史。",
+      "唐代僧人金乔觉在九华山修行，后来被信众尊为地藏菩萨化身，这属于佛教信仰传统。寺址参考百科坐标及山门照片定位，仍属近似。 资料：<a href=\"https://zh.wikipedia.org/wiki/化城寺\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "九华山地藏信仰",
+      "寺院院落与藏经楼",
+      "金乔觉与九华山"
+    ]
+  },
+  {
+    "id": "hn-lushansi",
+    "prov": "hunan",
+    "cat": "temple",
+    "name": "长沙麓山寺",
+    "person": "竺法崇 · 李邕",
+    "role": "岳麓山佛寺 · 唐碑",
+    "city": "湖南 · 长沙",
+    "address": "长沙市岳麓山风景区（位置为近似标注）",
+    "lat": 28.180369,
+    "lng": 112.934317,
+    "desc": [
+      "麓山寺相传由竺法崇于西晋创建，经历代兴废，现存主体殿宇是1986年以后重修。寺院位于岳麓山半山腰，山门及殿堂依山而设。",
+      "唐代李邕撰书《麓山寺碑》，现存碑刻在岳麓书院碑亭，并非仍立于本寺。 资料：<a href=\"https://zh.wikipedia.org/wiki/麓山寺\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "岳麓山半山古寺",
+      "现存建筑后世重修",
+      "李邕《麓山寺碑》"
+    ]
+  },
+  {
+    "id": "gz-hongfusi",
+    "prov": "guizhou",
+    "cat": "temple",
+    "name": "贵阳弘福寺",
+    "person": "赤松 · 果瑶",
+    "role": "清代佛寺 · 黔灵山",
+    "city": "贵州 · 贵阳",
+    "address": "贵阳市云岩区黔灵山（位置为近似标注）",
+    "lat": 26.596453,
+    "lng": 106.70235,
+    "desc": [
+      "弘福寺位于黔灵山，清康熙十一年（1672）由赤松创建，后经增修，是贵州重要佛寺。院落沿山势展开，兼具寺院与山林景观。",
+      "赤松为临济宗僧人；近代果瑶法师曾创办贵州佛学院。地图位置据公开坐标近似标注。 资料：<a href=\"https://zh.wikipedia.org/wiki/弘福寺_(贵阳)\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "黔灵山寺院",
+      "赤松创建",
+      "贵州佛教教育"
+    ]
+  },
+  {
+    "id": "nx-gaomiao",
+    "prov": "ningxia",
+    "cat": "temple",
+    "name": "中卫高庙",
+    "person": "玉皇信仰 · 佛教造像",
+    "role": "传统庙宇 · 儒释道",
+    "city": "宁夏 · 中卫",
+    "address": "中卫市沙坡头区（位置为近似标注）",
+    "lat": 37.518598,
+    "lng": 105.18894,
+    "desc": [
+      "中卫高庙又名保安寺，建筑随地势逐级升高，是融汇儒释道传统的庙宇。明代增修，清代震毁后重修，现存建筑群反映清至民国时期的营建。",
+      "高庙内有大雄宝殿、玉皇阁等不同信仰空间，是观察地方宗教与建筑艺术相互融合的实例。 资料：<a href=\"https://zh.wikipedia.org/wiki/中卫高庙\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "高台层叠庙宇",
+      "儒释道传统",
+      "清至民国建筑"
+    ]
+  },
+  {
+    "id": "gd-nanhuasi",
+    "prov": "guangdong",
+    "cat": "temple",
+    "name": "韶关南华寺",
+    "person": "惠能 · 虚云",
+    "role": "禅宗六祖祖庭",
+    "city": "广东 · 韶关",
+    "address": "韶关市曲江区曹溪畔（位置为近似标注）",
+    "lat": 24.646123,
+    "lng": 113.636579,
+    "desc": [
+      "南华寺又称曹溪寺，历史可追溯至南朝，历代屡经兴废，是禅宗重要祖庭。现存建筑包含不同年代的修建，20世纪虚云主持重修了大量殿宇。",
+      "唐代惠能长期在曹溪弘扬禅法，后世尊为禅宗六祖；南华寺因此被称为六祖祖庭。 资料：<a href=\"https://zh.wikipedia.org/wiki/南华寺_(韶关)\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "曹溪禅与六祖惠能",
+      "六祖殿与寺院",
+      "虚云重修"
+    ]
+  },
+  {
+    "id": "fj-yongquan",
+    "prov": "fujian",
+    "cat": "temple",
+    "name": "福州鼓山涌泉寺",
+    "person": "灵峤 · 神晏",
+    "role": "佛教禅院 · 鼓山",
+    "city": "福建 · 福州",
+    "address": "福州市晋安区鼓山（位置为近似标注）",
+    "lat": 26.054804,
+    "lng": 119.39578,
+    "desc": [
+      "鼓山涌泉寺前身可追溯至唐代华严寺，五代神晏主持重修。现有建筑多为明清以来所建，包括天王殿、大雄宝殿和法堂等。",
+      "灵峤为早期寺院开山僧；神晏在旧址重修寺院。标注参考公开寺址和寺内定位照片，属于近似位置。 资料：<a href=\"https://zh.wikipedia.org/wiki/涌泉寺_(福州)\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "鼓山禅院",
+      "明清殿堂",
+      "灵峤与神晏"
+    ]
+  },
+  {
+    "id": "sx-daxingshan",
+    "prov": "shaanxi",
+    "cat": "temple",
+    "name": "西安大兴善寺",
+    "person": "善无畏 · 金刚智 · 不空",
+    "role": "隋唐译经 · 佛教密宗",
+    "city": "陕西 · 西安",
+    "address": "西安市雁塔区兴善寺西街（位置为近似标注）",
+    "lat": 34.226864,
+    "lng": 108.943394,
+    "desc": [
+      "大兴善寺的前身可追溯至西晋和西魏，隋代扩建并赐现名，隋唐时是重要译经道场。今天的建筑经过历代及近代重修。",
+      "唐代善无畏、金刚智、不空等在长安传播密教，大兴善寺被视为中国佛教密宗的重要祖庭。 资料：<a href=\"https://zh.wikipedia.org/wiki/大兴善寺\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "隋唐译经道场",
+      "开元三大士",
+      "重修殿宇"
+    ]
+  },
+  {
+    "id": "js-qixiasi",
+    "prov": "jiangsu",
+    "cat": "temple",
+    "name": "南京栖霞寺",
+    "person": "僧朗 · 明僧绍",
+    "role": "南朝佛寺 · 三论宗",
+    "city": "江苏 · 南京",
+    "address": "南京市栖霞区栖霞山西麓（位置为近似标注）",
+    "lat": 32.151991,
+    "lng": 118.959278,
+    "desc": [
+      "栖霞寺始建于南朝，位于栖霞山西麓，寺院历代重建。寺内舍利石塔现存塔体重建于五代南唐，附近还有千佛崖石窟。",
+      "南朝居士明僧绍与寺院早期创建有关，僧朗在此弘扬三论教义。塔的隋代起源属传统记载，不应将现存石塔直接说成隋代原构。 资料：<a href=\"https://zh.wikipedia.org/wiki/栖霞寺舍利塔\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "南朝佛教与三论宗",
+      "五代舍利石塔",
+      "栖霞山石窟"
+    ]
+  },
+  {
+    "id": "hk-polin",
+    "prov": "hongkong",
+    "cat": "temple",
+    "name": "香港宝莲禅寺",
+    "person": "顿修 · 大悦 · 悦明 · 纪修",
+    "role": "大屿山佛寺 · 昂坪",
+    "city": "香港 · 大屿山",
+    "address": "大屿山昂坪宝莲禅寺（位置为近似标注）",
+    "lat": 22.25552,
+    "lng": 113.90787,
+    "desc": [
+      "宝莲禅寺位于大屿山昂坪，前身为1906年建立的大茅蓬，1924年改名宝莲禅寺。寺院殿宇和附近天坛大佛共同构成昂坪佛教文化景观。",
+      "顿修、大悦、悦明三位禅师创建大茅蓬，首任住持纪修为寺院命名。附近大佛为现代建造，不应与寺院创建年代混同。 资料：<a href=\"https://zh.wikipedia.org/wiki/寶蓮禪寺\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+    ],
+    "hl": [
+      "昂坪佛寺",
+      "大茅蓬与宝莲寺",
+      "附近天坛大佛"
+    ]
+  },
   /* 宗教建筑补充：公开坐标近似转换为腾讯底图坐标；台湾沿用原坐标 */
   {
     "id": "fengguosi-yixian",
@@ -401,7 +635,7 @@ const SITES = [
       "过去七佛辽代彩塑",
       "清代无量殿与钟亭"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "beijing-baiyunguan",
@@ -422,7 +656,7 @@ const SITES = [
       "丘祖殿与传统道观院落",
       "明清以来多次修葺"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "wutai-foguangsi",
@@ -443,7 +677,7 @@ const SITES = [
       "金代文殊殿",
       "梁思成、林徽因等人的古建考察"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "suzhou-hanshansi",
@@ -474,7 +708,7 @@ const SITES = [
         "source": "https://zh.wikipedia.org/wiki/寒山寺"
       }
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "hangzhou-lingyinsi",
@@ -495,7 +729,7 @@ const SITES = [
       "飞来峰摩崖造像",
       "济公传说与《五灯会元》"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "tiantai-guoqingsi",
@@ -516,7 +750,7 @@ const SITES = [
       "清代重修殿宇与附近隋塔",
       "最澄与中日佛教交流"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "lushan-donglinsi",
@@ -537,7 +771,7 @@ const SITES = [
       "慧远与净土信仰",
       "殿堂与藏经楼"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "dangyang-yuquansi",
@@ -558,7 +792,7 @@ const SITES = [
       "智顗讲经之地",
       "神秀弘扬禅法"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "wudang-zixiaogong",
@@ -579,7 +813,7 @@ const SITES = [
       "紫霄殿与层叠台基",
       "元明营建与真武信仰"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   {
     "id": "taipei-longshansi",
@@ -600,7 +834,7 @@ const SITES = [
       "三川殿、正殿和后殿",
       "石雕木雕与传统匠艺"
     ],
-    "cat": "culture"
+    "cat": "temple"
   },
   /* ================= 上海市 ================= */
   {
@@ -944,7 +1178,7 @@ const SITES = [
     hl: ['「中国科学史上的坐标」诞生地', '活字印刷与「石油」的最早记录', '沈括晚年著述之所']
   },
   {
-    id: 'damingsi', prov: 'jiangsu', cat: 'memorial',
+    id: 'damingsi', prov: 'jiangsu', cat: 'temple',
     name: '大明寺 · 鉴真纪念堂 · 平山堂',
     person: '鉴真（688—763）/ 欧阳修（1007—1072）',
     role: '唐代高僧 / 北宋文宗',
@@ -2604,7 +2838,7 @@ const SITES = [
     hl: ['宋徽宗、钦宗囚禁地', '"坐井观天"传说', '三江交汇的依兰古城']
   },
   {
-    id: 'jilesi', prov: 'heilongjiang', cat: 'culture',
+    id: 'jilesi', prov: 'heilongjiang', cat: 'temple',
     name: '极乐寺',
     person: '天台宗',
     role: '东北四大佛教丛林之一',
@@ -2942,7 +3176,7 @@ const SITES = [
     hl: ['元明清三代祭孔场所', '辟雍殿"临雍讲学"', '198通进士题名碑']
   },
   {
-    id: 'bj-yonghegong', prov: 'beijing', cat: 'culture',
+    id: 'bj-yonghegong', prov: 'beijing', cat: 'temple',
     name: '雍和宫',
     person: '雍正帝 · 乾隆帝',
     role: '北京最大的藏传佛教寺院',
@@ -2955,7 +3189,7 @@ const SITES = [
     hl: ['18米整木弥勒大佛', '雍正、乾隆的出生地', '"雍和宫三绝"']
   },
   {
-    id: 'bj-fayuansi', prov: 'beijing', cat: 'culture',
+    id: 'bj-fayuansi', prov: 'beijing', cat: 'temple',
     name: '法源寺',
     person: '唐太宗 · 悯忠寺',
     role: '北京最古老的寺院之一',
@@ -3130,7 +3364,7 @@ const SITES = [
     hl: ['华北第一宅', '民宅室内戏楼', '杨柳青年画之乡']
   },
   {
-    id: 'tj-tianhougong', prov: 'tianjin', cat: 'culture',
+    id: 'tj-tianhougong', prov: 'tianjin', cat: 'temple',
     name: '天后宫（天津民俗博物馆）',
     person: '妈祖',
     role: '天津城市起源的标志',
@@ -3143,7 +3377,7 @@ const SITES = [
     hl: ['"先有天后宫，后有天津卫"', '元代妈祖庙与漕运', '皇会与天津民俗']
   },
   {
-    id: 'tj-dule', prov: 'tianjin', cat: 'culture',
+    id: 'tj-dule', prov: 'tianjin', cat: 'temple',
     name: '独乐寺',
     person: '安禄山 · 辽代工匠',
     role: '中国现存最古老的木结构楼阁之一',
@@ -3208,7 +3442,7 @@ const SITES = [
     hl: ['中国现存最大的皇家园林', '康乾七十二景', '马戛尔尼使团觐见地']
   },
   {
-    id: 'hb-puning', prov: 'hebei', cat: 'culture',
+    id: 'hb-puning', prov: 'hebei', cat: 'temple',
     name: '普宁寺（外八庙）',
     person: '乾隆帝',
     role: '汉藏结合式皇家寺庙',
@@ -3273,7 +3507,7 @@ const SITES = [
     hl: ['明长城唯一入海处', '戚继光修筑的入海石城', '澄海楼观海']
   },
   {
-    id: 'hb-longxingsi', prov: 'hebei', cat: 'culture',
+    id: 'hb-longxingsi', prov: 'hebei', cat: 'temple',
     name: '正定隆兴寺',
     person: '赵匡胤 · 宋代工匠',
     role: '中国现存规模最大的宋代寺院之一',
@@ -3325,7 +3559,7 @@ const SITES = [
     hl: ['北齐皇家石窟', '四千尊造像', '中国雕塑史的转折点']
   },
   {
-    id: 'hb-wahuanggong', prov: 'hebei', cat: 'culture',
+    id: 'hb-wahuanggong', prov: 'hebei', cat: 'temple',
     name: '娲皇宫',
     person: '女娲（神话）',
     role: '中国最大的女娲祭祀建筑群',
@@ -3786,7 +4020,7 @@ const SITES = [
     hl: ['"一多楼"', '《死水》与新月派', '海大校园内的故居']
   },
   {
-    id: 'sd-laoshan', prov: 'shandong', cat: 'culture',
+    id: 'sd-laoshan', prov: 'shandong', cat: 'temple',
     name: '崂山太清宫',
     person: '丘处机 · 蒲松龄',
     role: '道教全真派名山 / "海上第一名山"',
@@ -3851,7 +4085,7 @@ const SITES = [
     hl: ['北洋海军提督署', '丁汝昌殉国处', '甲午战争终结地']
   },
   {
-    id: 'sd-daimiao', prov: 'shandong', cat: 'culture',
+    id: 'sd-daimiao', prov: 'shandong', cat: 'temple',
     name: '岱庙',
     person: '秦皇汉武 · 宋真宗',
     role: '泰山最大古建筑群 / 帝王封禅起点',
@@ -3998,7 +4232,7 @@ const SITES = [
     hl: ['"青冢"独青的传说', '汉匈六十年和平', '昭君文化节']
   },
   {
-    id: 'nm-dazhao', prov: 'neimenggu', cat: 'culture',
+    id: 'nm-dazhao', prov: 'neimenggu', cat: 'temple',
     name: '大召寺（无量寺）',
     person: '阿拉坦汗 · 达赖三世',
     role: '呼和浩特最早的藏传佛教寺院',
@@ -4024,7 +4258,7 @@ const SITES = [
     hl: ['五塔与千尊琉璃佛', '世界唯一的蒙古文天文图', '雍正年间慈灯寺']
   },
   {
-    id: 'nm-xilitu', prov: 'neimenggu', cat: 'culture',
+    id: 'nm-xilitu', prov: 'neimenggu', cat: 'temple',
     name: '席力图召',
     person: '席力图呼图克图',
     role: '呼和浩特规模最大的藏传佛教寺院之一',
@@ -4089,7 +4323,7 @@ const SITES = [
     hl: ['蒙古族的总神祇', '达尔扈特人八百年守陵', '苏勒德祭祀']
   },
   {
-    id: 'nm-wudangzhao', prov: 'neimenggu', cat: 'culture',
+    id: 'nm-wudangzhao', prov: 'neimenggu', cat: 'temple',
     name: '五当召',
     person: '第一世活佛罗桑坚赞',
     role: '内蒙古最大的藏传佛教寺院',
@@ -4102,7 +4336,7 @@ const SITES = [
     hl: ['内蒙古最大藏传佛寺', '六大扎仓依山而建', '阴山松林中的白色寺院']
   },
   {
-    id: 'nm-meidaizhao', prov: 'neimenggu', cat: 'culture',
+    id: 'nm-meidaizhao', prov: 'neimenggu', cat: 'temple',
     name: '美岱召',
     person: '阿拉坦汗 · 三娘子',
     role: '蒙古金国都城 / 城寺合一',
@@ -4206,7 +4440,7 @@ const SITES = [
     hl: ['"塞外小北京"', '阿拉善王府与延福寺', '贺兰山西麓的古城']
   },
   {
-    id: 'nm-beizimiao', prov: 'neimenggu', cat: 'culture',
+    id: 'nm-beizimiao', prov: 'neimenggu', cat: 'temple',
     name: '贝子庙',
     person: '清代锡林郭勒贝子',
     role: '锡林郭勒草原最大的藏传佛教寺院',
@@ -4233,7 +4467,7 @@ const SITES = [
     hl: ['红宫与五世达赖灵塔', '白宫东大殿与德阳厦平台', '玛布日山俯瞰拉萨河谷']
   },
   {
-    id: 'xz-jokhang', prov: 'xizang', cat: 'culture',
+    id: 'xz-jokhang', prov: 'xizang', cat: 'temple',
     name: '大昭寺',
     person: '松赞干布 · 文成公主',
     role: '藏传佛教信仰中心 / 拉萨城市原点',
@@ -4246,7 +4480,7 @@ const SITES = [
     hl: ['释迦牟尼十二岁等身像', '唐蕃会盟碑与公主柳', '金顶与门前磕长头的信众']
   },
   {
-    id: 'xz-ramoche', prov: 'xizang', cat: 'culture',
+    id: 'xz-ramoche', prov: 'xizang', cat: 'temple',
     name: '小昭寺',
     person: '文成公主',
     role: '文成公主主持修建的寺院',
@@ -4272,7 +4506,7 @@ const SITES = [
     hl: ['达旦明久颇章的历史壁画', '格桑颇章与金色颇章', '雪顿节的园林聚会']
   },
   {
-    id: 'xz-sera', prov: 'xizang', cat: 'culture',
+    id: 'xz-sera', prov: 'xizang', cat: 'temple',
     name: '色拉寺',
     person: '释迦益西',
     role: '格鲁派三大寺之一 / 辩经场',
@@ -4285,7 +4519,7 @@ const SITES = [
     hl: ['下午的辩经场', '马头明王殿', '色拉乌孜山摩崖石刻']
   },
   {
-    id: 'xz-drepung', prov: 'xizang', cat: 'culture',
+    id: 'xz-drepung', prov: 'xizang', cat: 'temple',
     name: '哲蚌寺',
     person: '绛央却杰',
     role: '格鲁派规模最大的寺院 / 雪顿节展佛',
@@ -4298,7 +4532,7 @@ const SITES = [
     hl: ['雪顿节展佛台', '甘丹颇章', '米堆般铺满山坡的扎仓']
   },
   {
-    id: 'xz-ganden', prov: 'xizang', cat: 'culture',
+    id: 'xz-ganden', prov: 'xizang', cat: 'temple',
     name: '甘丹寺',
     person: '宗喀巴（1357—1419）',
     role: '格鲁派祖庭 / 宗喀巴灵塔',
@@ -4428,7 +4662,7 @@ const SITES = [
     hl: ['西藏第一座宫殿', '雅砻河谷全景', '碉楼式主殿']
   },
   {
-    id: 'xz-changzhu', prov: 'xizang', cat: 'culture',
+    id: 'xz-changzhu', prov: 'xizang', cat: 'temple',
     name: '昌珠寺',
     person: '松赞干布 · 文成公主',
     role: '吐蕃时期寺院 / 珍珠唐卡',
@@ -4454,7 +4688,7 @@ const SITES = [
     hl: ['松赞干布陵与祠庙', '木惹山麓的封土墓群', '赤德松赞墓碑古藏文']
   },
   {
-    id: 'xz-samye', prov: 'xizang', cat: 'culture',
+    id: 'xz-samye', prov: 'xizang', cat: 'temple',
     name: '桑耶寺',
     person: '莲花生 · 寂护 · 赤松德赞',
     role: '西藏第一座佛法僧俱全的寺院',
@@ -4467,7 +4701,7 @@ const SITES = [
     hl: ['立体曼荼罗式布局', '乌策大殿的藏汉印三式', '莲花生与藏传佛教前弘期']
   },
   {
-    id: 'xz-tashilhunpo', prov: 'xizang', cat: 'culture',
+    id: 'xz-tashilhunpo', prov: 'xizang', cat: 'temple',
     name: '扎什伦布寺',
     person: '根敦珠巴 · 历代班禅额尔德尼',
     role: '班禅驻锡地 / 后藏第一大寺',
@@ -4480,7 +4714,7 @@ const SITES = [
     hl: ['26米高的强巴佛', '历代班禅灵塔祀殿', '依山而建的寺院群']
   },
   {
-    id: 'xz-shalu', prov: 'xizang', cat: 'culture',
+    id: 'xz-shalu', prov: 'xizang', cat: 'temple',
     name: '夏鲁寺',
     person: '杰尊·喜饶迥乃 · 布顿',
     role: '元代壁画宝库 / 汉藏合璧建筑',
@@ -4493,7 +4727,7 @@ const SITES = [
     hl: ['元代坛城壁画', '汉式琉璃瓦顶', '布顿与夏鲁派']
   },
   {
-    id: 'xz-pelkor', prov: 'xizang', cat: 'culture',
+    id: 'xz-pelkor', prov: 'xizang', cat: 'temple',
     name: '白居寺',
     person: '热丹贡桑帕 · 克珠杰',
     role: '十万佛塔 / 萨迦、格鲁、布顿三派共处',
@@ -4519,7 +4753,7 @@ const SITES = [
     hl: ['宗山堡寨与炮台', '江孜保卫战史迹', '《红河谷》的历史原型']
   },
   {
-    id: 'xz-sakya', prov: 'xizang', cat: 'culture',
+    id: 'xz-sakya', prov: 'xizang', cat: 'temple',
     name: '萨迦寺',
     person: '昆·贡却杰布 · 八思巴',
     role: '萨迦派主寺 / "第二敦煌"',
@@ -4545,7 +4779,7 @@ const SITES = [
     hl: ['红殿、白殿的壁画', '土林中的洞窟与王宫废墟', '象泉河谷的落日']
   },
   {
-    id: 'xz-tholing', prov: 'xizang', cat: 'culture',
+    id: 'xz-tholing', prov: 'xizang', cat: 'temple',
     name: '托林寺',
     person: '益西沃 · 仁钦桑布',
     role: '阿里第一座佛教寺院',
@@ -4584,7 +4818,7 @@ const SITES = [
     hl: ['136人进藏的先遣连', '63位牺牲者', '昆仑山下的纪念碑']
   },
   {
-    id: 'xz-chamdo', prov: 'xizang', cat: 'culture',
+    id: 'xz-chamdo', prov: 'xizang', cat: 'temple',
     name: '强巴林寺',
     person: '喜绕桑布',
     role: '藏东第一大寺 / 帕巴拉活佛驻锡地',
@@ -4649,7 +4883,7 @@ const SITES = [
     hl: ['两百余座吐蕃封土墓', '依山排列的等级格局', '雅鲁藏布江南岸']
   },
   {
-    id: 'qh-kumbum', prov: 'qinghai', cat: 'culture',
+    id: 'qh-kumbum', prov: 'qinghai', cat: 'temple',
     name: '塔尔寺',
     person: '宗喀巴（1357—1419）',
     role: '格鲁派六大寺之一 / 宗喀巴诞生地',
@@ -4714,7 +4948,7 @@ const SITES = [
     hl: ['西路军征战史料', '烈士纪念碑与墓群', '被俘将士的西宁岁月']
   },
   {
-    id: 'qh-beichan', prov: 'qinghai', cat: 'culture',
+    id: 'qh-beichan', prov: 'qinghai', cat: 'temple',
     name: '北禅寺（土楼观）',
     person: '北魏以来的僧人',
     role: '湟水北岸的悬空寺 / 道教圣地',
@@ -4753,7 +4987,7 @@ const SITES = [
     hl: ['日亭与月亭', '唐蕃古道山口', '农区与牧区的分界']
   },
   {
-    id: 'qh-qutan', prov: 'qinghai', cat: 'culture',
+    id: 'qh-qutan', prov: 'qinghai', cat: 'temple',
     name: '瞿昙寺',
     person: '三罗喇嘛 · 明代皇室',
     role: '明代官式建筑群 / 高原小故宫',
@@ -4792,7 +5026,7 @@ const SITES = [
     hl: ['地震灾难现场', '四千年前的面条', '齐家文化聚落']
   },
   {
-    id: 'qh-xiaqiong', prov: 'qinghai', cat: 'culture',
+    id: 'qh-xiaqiong', prov: 'qinghai', cat: 'temple',
     name: '夏琼寺',
     person: '宗喀巴',
     role: '宗喀巴出家受戒之地',
@@ -4831,7 +5065,7 @@ const SITES = [
     hl: ['拉然巴格西与校勘大藏经', '中国佛教协会首任会长', '手稿与法衣']
   },
   {
-    id: 'qh-longwu', prov: 'qinghai', cat: 'culture',
+    id: 'qh-longwu', prov: 'qinghai', cat: 'temple',
     name: '隆务寺',
     person: '三木旦仁钦',
     role: '热贡艺术中心 / 安多六大寺之一',
@@ -4844,7 +5078,7 @@ const SITES = [
     hl: ['大经堂堆绣与壁画', '热贡艺术发源地', '安多格鲁派大寺']
   },
   {
-    id: 'qh-wutun', prov: 'qinghai', cat: 'culture',
+    id: 'qh-wutun', prov: 'qinghai', cat: 'temple',
     name: '吾屯上下寺',
     person: '热贡画师',
     role: '"藏族画家之乡"',
@@ -4870,7 +5104,7 @@ const SITES = [
     hl: ['唐代九尊摩崖造像', '唐蕃古道上的石刻', '贝纳沟的转经']
   },
   {
-    id: 'qh-jiegu', prov: 'qinghai', cat: 'culture',
+    id: 'qh-jiegu', prov: 'qinghai', cat: 'temple',
     name: '结古寺',
     person: '嘉那活佛',
     role: '玉树最大的萨迦派寺院',
@@ -4974,7 +5208,7 @@ const SITES = [
     hl: ['血渭一号大墓', '吐谷浑与青海道', '丝织品与波斯银币']
   },
   {
-    id: 'qh-yuhuang', prov: 'qinghai', cat: 'culture',
+    id: 'qh-yuhuang', prov: 'qinghai', cat: 'temple',
     name: '贵德玉皇阁',
     person: '明代河湟士绅',
     role: '河湟地区保存最完整的古建筑群',
@@ -5235,7 +5469,7 @@ const SITES = [
     hl: ['三体文字墓碑', '1949年空难始末', '起义实物与挽词']
   },
   {
-    id: 'xj-zhaosu-miao', prov: 'xinjiang', cat: 'culture',
+    id: 'xj-zhaosu-miao', prov: 'xinjiang', cat: 'temple',
     name: '圣佑庙',
     person: '——',
     role: '蒙古喇嘛庙 / 厄鲁特营宗教中心',
@@ -5783,7 +6017,7 @@ const SITES = [
     hl: ['七百余幅生活题材画像砖', '《驿使图》与中国邮政标志', '犁地、采桑、宴饮的日常']
   },
   {
-    id: 'gs-dafosi', prov: 'gansu', cat: 'culture',
+    id: 'gs-dafosi', prov: 'gansu', cat: 'temple',
     name: '张掖大佛寺',
     person: '嵬咩国师',
     role: '西夏皇家寺院 / 全国最大室内泥塑卧佛',
@@ -5848,7 +6082,7 @@ const SITES = [
     hl: ['第13窟 28 米唐代大佛', '"石窟鼻祖"与云冈的源流', '水库与佛像同框']
   },
   {
-    id: 'gs-kumarajiva', prov: 'gansu', cat: 'memorial',
+    id: 'gs-kumarajiva', prov: 'gansu', cat: 'temple',
     name: '鸠摩罗什寺',
     person: '鸠摩罗什（344—413）',
     role: '四大译经家之一 / 舌舍利塔',
@@ -5900,7 +6134,7 @@ const SITES = [
     hl: ['明代先天殿与伏羲彩塑', '按八卦方位排列的古柏', '夏至公祭伏羲大典']
   },
   {
-    id: 'gs-nanguosi', prov: 'gansu', cat: 'culture',
+    id: 'gs-nanguosi', prov: 'gansu', cat: 'temple',
     name: '南郭寺',
     person: '杜甫',
     role: '陇右名刹 / 杜甫流寓秦州旧游地',
@@ -6030,7 +6264,7 @@ const SITES = [
     hl: ['"义和昌"药铺与毛泽东旧居', '决定落脚陕北的关帝庙会议', '邮政代办所与那几份报纸']
   },
   {
-    id: 'gs-labrang', prov: 'gansu', cat: 'culture',
+    id: 'gs-labrang', prov: 'gansu', cat: 'temple',
     name: '拉卜楞寺',
     person: '第一世嘉木样',
     role: '藏传佛教格鲁派六大寺之一 / 世界最长转经廊',
@@ -6069,7 +6303,7 @@ const SITES = [
     hl: ['九层坛城式佛阁', '米拉日巴与《十万道歌》', '顶层俯瞰合作市']
   },
   {
-    id: 'gs-langmusi', prov: 'gansu', cat: 'culture',
+    id: 'gs-langmusi', prov: 'gansu', cat: 'temple',
     name: '郎木寺',
     person: '——',
     role: '甘川交界的藏传佛教寺院 / 白龙江源头',
@@ -6394,7 +6628,7 @@ const SITES = [
     hl: ['20 米唐代阿弥陀佛', '观世音与大势至二菩萨', '明代三层护窟楼阁']
   },
   {
-    id: 'sx-famensi', prov: 'shaanxi', cat: 'culture',
+    id: 'sx-famensi', prov: 'shaanxi', cat: 'temple',
     name: '法门寺',
     person: '——',
     role: '唐代皇家寺院 / 佛指舍利',
@@ -6485,7 +6719,7 @@ const SITES = [
     hl: ['一百二十余座明清四合院', '泌水河谷的村落选址', '门楣题字与木砖雕']
   },
   {
-    id: 'sx-xiyuemiao', prov: 'shaanxi', cat: 'culture',
+    id: 'sx-xiyuemiao', prov: 'shaanxi', cat: 'temple',
     name: '西岳庙',
     person: '——',
     role: '历代祭祀华山的皇家庙宇',
@@ -6654,7 +6888,7 @@ const SITES = [
     hl: ['蒸土夯筑的灰白城墙', '"统一天下，君临万邦"', '北宋毁城后的沙中废都']
   },
   {
-    id: 'sx-baiyunshan', prov: 'shaanxi', cat: 'culture',
+    id: 'sx-baiyunshan', prov: 'shaanxi', cat: 'temple',
     name: '白云山庙',
     person: '——',
     role: '西北最大明清道观群 / 黄河边',
@@ -6850,7 +7084,7 @@ const SITES = [
     hl: ['崇丽阁（望江楼）', '薛涛井与薛涛笺', '二百余种竹的园林']
   },
   {
-    id: 'sc-wenshuyuan', prov: 'sichuan', cat: 'culture',
+    id: 'sc-wenshuyuan', prov: 'sichuan', cat: 'temple',
     name: '文殊院',
     person: '慈笃禅师',
     role: '川西四大丛林之一 / 清代木构与铁铸佛像',
@@ -6863,7 +7097,7 @@ const SITES = [
     hl: ['十尊清代铁铸护法神', '康熙"空林"匾额', '院内茶园与素斋']
   },
   {
-    id: 'sc-qingyanggong', prov: 'sichuan', cat: 'culture',
+    id: 'sc-qingyanggong', prov: 'sichuan', cat: 'temple',
     name: '青羊宫',
     person: '——',
     role: '川西第一道观 / 道教西蜀丛林',
@@ -6876,7 +7110,7 @@ const SITES = [
     hl: ['三清殿铜羊（摸羊祛病）', '八卦亭雕龙石柱', '二月十五老君会']
   },
   {
-    id: 'sc-dacisi', prov: 'sichuan', cat: 'culture',
+    id: 'sc-dacisi', prov: 'sichuan', cat: 'temple',
     name: '大慈寺',
     person: '玄奘',
     role: '唐代高僧受戒处 / 成都"震旦第一丛林"',
@@ -7006,7 +7240,7 @@ const SITES = [
     hl: ['陇西院与太白祠', '匡山读书台', '粉竹楼、洗墨池']
   },
   {
-    id: 'sc-qiquxi', prov: 'sichuan', cat: 'culture',
+    id: 'sc-qiquxi', prov: 'sichuan', cat: 'temple',
     name: '七曲山大庙',
     person: '张亚子（文昌帝君）',
     role: '文昌帝君祖庭 / 元代木构',
@@ -7019,7 +7253,7 @@ const SITES = [
     hl: ['文昌帝君祖庭', '元代盘陀石殿', '两万株"张飞柏"']
   },
   {
-    id: 'sc-pingwubaensi', prov: 'sichuan', cat: 'culture',
+    id: 'sc-pingwubaensi', prov: 'sichuan', cat: 'temple',
     name: '平武报恩寺',
     person: '王玺',
     role: '明代官式建筑 / "深山故宫"',
@@ -7110,7 +7344,7 @@ const SITES = [
     hl: ['二百六十余具崖壁悬棺', '红色彩绘岩画', '未解的升棺之法']
   },
   {
-    id: 'sc-zhenwushan', prov: 'sichuan', cat: 'culture',
+    id: 'sc-zhenwushan', prov: 'sichuan', cat: 'temple',
     name: '真武山庙群',
     person: '——',
     role: '川南道教建筑群 / 明代木构',
@@ -7383,7 +7617,7 @@ const SITES = [
     hl: ['二十余万块木刻雕版', '两人一组的刷印工艺', '狼毒草藏纸']
   },
   {
-    id: 'sc-tagong', prov: 'sichuan', cat: 'culture',
+    id: 'sc-tagong', prov: 'sichuan', cat: 'temple',
     name: '塔公寺',
     person: '——',
     role: '藏传佛教萨迦派寺院 / 塔公草原',
@@ -7578,7 +7812,7 @@ const SITES = [
     hl: ['琴形墓冢与二十四级台阶', '郭沫若题碑', '西山俯瞰滇池']
   },
   {
-    id: 'yn-qiongzhusi', prov: 'yunnan', cat: 'culture',
+    id: 'yn-qiongzhusi', prov: 'yunnan', cat: 'temple',
     name: '筇竹寺',
     person: '黎广修',
     role: '清代五百罗汉彩塑 / "东方雕塑明珠"',
@@ -7591,7 +7825,7 @@ const SITES = [
     hl: ['黎广修五百罗汉', '市井气的佛像表情', '元代古刹玉案山']
   },
   {
-    id: 'yn-yuantongsi', prov: 'yunnan', cat: 'culture',
+    id: 'yn-yuantongsi', prov: 'yunnan', cat: 'temple',
     name: '圆通寺',
     person: '——',
     role: '昆明最古老的佛寺 / "倒坡寺"',
@@ -7604,7 +7838,7 @@ const SITES = [
     hl: ['"倒坡寺"的逆向布局', '元代大雄宝殿', '放生池中的八角亭']
   },
   {
-    id: 'yn-jindian', prov: 'yunnan', cat: 'culture',
+    id: 'yn-jindian', prov: 'yunnan', cat: 'temple',
     name: '太和宫金殿',
     person: '吴三桂',
     role: '中国最大的纯铜铸殿',
@@ -7786,7 +8020,7 @@ const SITES = [
     hl: ['三教合一的构图', '石青石绿的重彩', '大宝积宫"如来会"']
   },
   {
-    id: 'yn-songzanlin', prov: 'yunnan', cat: 'culture',
+    id: 'yn-songzanlin', prov: 'yunnan', cat: 'temple',
     name: '松赞林寺',
     person: '五世达赖',
     role: '云南最大的藏传佛教寺院 / "小布达拉宫"',
@@ -8202,7 +8436,7 @@ const SITES = [
     hl: ['禹王宫、齐安公所、广东公所', '戏楼密不透风的木雕', '"湖广填四川"移民史']
   },
   {
-    id: 'cq-luohansi', prov: 'chongqing', cat: 'culture',
+    id: 'cq-luohansi', prov: 'chongqing', cat: 'temple',
     name: '罗汉寺',
     person: '——',
     role: '北宋古刹 / 五百阿罗汉',
@@ -8306,7 +8540,7 @@ const SITES = [
     hl: ['12.5 米"二佛"', '下殿五百罗汉崖壁', '清代瓮城与寨墙']
   },
   {
-    id: 'cq-jinyunsi', prov: 'chongqing', cat: 'culture',
+    id: 'cq-jinyunsi', prov: 'chongqing', cat: 'temple',
     name: '缙云寺',
     person: '——',
     role: '南朝古刹 / 缙云山佛教',
@@ -8449,7 +8683,7 @@ const SITES = [
     hl: ['"长滩子大院"清代院落', '杨闇公"三三一"殉难', '双江古镇青石板街']
   },
   {
-    id: 'cq-tongnan-dafo', prov: 'chongqing', cat: 'culture',
+    id: 'cq-tongnan-dafo', prov: 'chongqing', cat: 'temple',
     name: '潼南大佛寺',
     person: '——',
     role: '唐代摩崖弥勒大佛 / "八丈金仙"',
@@ -8593,7 +8827,7 @@ const SITES = [
     hl: ['世界文化遗产', '日升昌票号发源地', '明清建筑群保存完整']
   },
   {
-    id: 'sx-guandi', prov: 'shanxi', cat: 'memorial',
+    id: 'sx-guandi', prov: 'shanxi', cat: 'temple',
     name: '关帝庙',
     person: '关羽（160—220）',
     role: '武圣 / 忠义文化的象征',
@@ -8684,7 +8918,7 @@ const SITES = [
     hl: ['康熙朝重臣故居', '参与编修《康熙字典》', '清代官场文化见证']
   },
   {
-    id: 'sx-yuhuang', prov: 'shanxi', cat: 'culture',
+    id: 'sx-yuhuang', prov: 'shanxi', cat: 'temple',
     name: '玉皇庙',
     person: '——',
     role: '宋代建筑 / 道教文化',
@@ -8913,7 +9147,7 @@ const SITES = [
     hl: ['世界文化遗产', '客家民居', '生土建筑']
   },
   {
-    id: 'fj-mazu', prov: 'fujian', cat: 'culture',
+    id: 'fj-mazu', prov: 'fujian', cat: 'temple',
     name: '妈祖庙',
     person: '妈祖（林默娘）',
     role: '海神 / 海洋文化',
@@ -8978,7 +9212,7 @@ const SITES = [
     hl: ['建筑学家', '人民大会堂设计', '诗人林徽因']
   },
   {
-    id: 'fj-kaiyuan', prov: 'fujian', cat: 'culture',
+    id: 'fj-kaiyuan', prov: 'fujian', cat: 'temple',
     name: '开元寺',
     person: '——',
     role: '千年古刹 / 泉州地标',
@@ -9181,7 +9415,7 @@ const SITES = [
   },
   /* ================= 河南省 ================= */
   {
-    id: 'hn-shaolin', prov: 'henan', cat: 'culture',
+    id: 'hn-shaolin', prov: 'henan', cat: 'temple',
     name: '少林寺',
     person: '——',
     role: '禅宗祖庭 / 少林功夫',
@@ -9207,7 +9441,7 @@ const SITES = [
     hl: ['世界文化遗产', '卢舍那大佛', '造像10万余尊']
   },
   {
-    id: 'hn-baimasi', prov: 'henan', cat: 'culture',
+    id: 'hn-baimasi', prov: 'henan', cat: 'temple',
     name: '白马寺',
     person: '——',
     role: '中国第一古刹 / 佛教传入',
@@ -9668,7 +9902,7 @@ const SITES = [
     hl: ['国父', '推翻帝制', '中山故居']
   },
   {
-    id: 'gd-liurong', prov: 'guangdong', cat: 'culture',
+    id: 'gd-liurong', prov: 'guangdong', cat: 'temple',
     name: '六榕寺',
     person: '——',
     role: '千年古刹 / 广州地标',
@@ -10597,7 +10831,7 @@ const SITES = [
     hl: ['博物馆', '艺术收藏', '中国艺术展']
   },
   {
-    id: 'hk-wenwumiao', prov: 'hongkong', cat: 'culture',
+    id: 'hk-wenwumiao', prov: 'hongkong', cat: 'temple',
     name: '文武庙',
     person: '——',
     role: '庙宇 / 文化',
@@ -10610,7 +10844,7 @@ const SITES = [
     hl: ['庙宇', '民间文化', '文化旅游']
   },
   {
-    id: 'hk-hongsheng', prov: 'hongkong', cat: 'culture',
+    id: 'hk-hongsheng', prov: 'hongkong', cat: 'temple',
     name: '洪圣庙',
     person: '——',
     role: '庙宇 / 海洋文化',
@@ -10649,7 +10883,7 @@ const SITES = [
     hl: ['文学家', '现代文学', '纪念馆']
   },
   {
-    id: 'hk-tianhou', prov: 'hongkong', cat: 'culture',
+    id: 'hk-tianhou', prov: 'hongkong', cat: 'temple',
     name: '天后庙',
     person: '妈祖（天后）',
     role: '海神 / 海洋文化',
@@ -10702,7 +10936,7 @@ const SITES = [
   },
   /* ================= 澳门特别行政区 ================= */
   {
-    id: 'mo-mage', prov: 'macao', cat: 'culture',
+    id: 'mo-mage', prov: 'macao', cat: 'temple',
     name: '妈阁庙',
     person: '妈祖（海神）',
     role: '海神 / 海洋文化',
@@ -11862,6 +12096,17 @@ const MODERN_WRITING_KEYS = {
 /* ================= 实景照片（维基共享资源，构建脚本注入） ================= */
 /* ==PHOTOS-START== */
 const PHOTOS = {
+  "sh-longhua": [{"src": "https://upload.wikimedia.org/wikipedia/commons/4/44/Shanghai_Longhua_Si_2016.08.21_08-51-22.jpg", "cap": "龙华寺山门（外站图片）", "credit": "Zhangzhugang · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Longhua_Si_2016.08.21_08-51-22.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "jl-banruosi": [{"src": "images/photos/changchun-banruo.jpg", "cap": "般若寺山门（缩图）", "credit": "HMGiovanniV · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shanmen,_Bore_Temple,_Changchun_April_2024.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "ah-huachengsi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Huacheng_Temple_04.jpg", "cap": "化城寺山门（外站图片）", "credit": "WQL · CC0", "source": "https://commons.wikimedia.org/wiki/File:Huacheng_Temple_04.jpg", "license": "https://creativecommons.org/publicdomain/zero/1.0/"}],
+  "hn-lushansi": [{"src": "images/photos/changsha-lushansi.jpg", "cap": "麓山寺山门（缩图）", "credit": "Huangdan2060 · CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shanmen_of_Lushan_Temple_20230904.jpg", "license": "https://creativecommons.org/licenses/by/4.0/"}],
+  "gz-hongfusi": [{"src": "images/photos/guiyang-hongfu.jpg", "cap": "黔灵山弘福寺（缩图）", "credit": "Yhuo · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Hongfushi.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
+  "nx-gaomiao": [{"src": "images/photos/zhongwei-gaomiao.jpg", "cap": "中卫高庙（缩图）", "credit": "w0zny · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Zhongwei_Temple_Gaomiao_IGP4694.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
+  "gd-nanhuasi": [{"src": "images/photos/shaoguan-nanhua.jpg", "cap": "南华寺山门（缩图）", "credit": "CenkX · 公有领域", "source": "https://commons.wikimedia.org/wiki/File:Nanhua_Temple_gate.JPG"}],
+  "fj-yongquan": [{"src": "images/photos/fuzhou-yongquan.jpg", "cap": "鼓山涌泉寺（缩图）", "credit": "Zhangzhugang · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Fuzhou_Yongquan_Si_2019.03.12_14-17-34.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "sx-daxingshan": [{"src": "images/photos/xian-daxingshan.jpg", "cap": "大兴善寺大雄宝殿（缩图）", "credit": "木靈芝 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:大兴善寺大雄宝殿.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "js-qixiasi": [{"src": "images/photos/nanjing-qixiasi.jpg", "cap": "栖霞寺（缩图）", "credit": "権作 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Qixiasi05.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
+  "hk-polin": [{"src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Polintemple.JPG", "cap": "宝莲禅寺（外站图片）", "credit": "Helanhuaren · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Polintemple.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "fengguosi-yixian": [{"src": "images/photos/fengguosi-hall.jpg", "cap": "奉国寺辽代大雄殿（缩图）", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_2.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}, {"src": "images/photos/fengguosi-buddha.jpg", "cap": "大雄殿内佛像", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_3.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "beijing-baiyunguan": [{"src": "images/photos/baiyunguan.jpg", "cap": "白云观牌楼（缩图）", "credit": "Gene Zhang · CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:WhiteCloudpic1.jpg", "license": "https://creativecommons.org/licenses/by/2.0/"}],
   "wutai-foguangsi": [{"src": "images/photos/foguangsi.jpg", "cap": "佛光寺东大殿（缩图）", "credit": "Patrick20242023 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Foguang_temple.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
@@ -13892,7 +14137,7 @@ const PHOTOS = {
 /* ==PHOTOS-END== */
 
 /* ================= 自定义图标：大头钉（内联 SVG），右侧可带类别批注 ================= */
-const PIN_SHORT = { memorial: '纪念馆', tomb: '陵墓', culture: '文化' };
+const PIN_SHORT = { memorial: '纪念馆', tomb: '陵墓', culture: '文化', temple: '寺观' };
 const PIN_BASE = { w: 50, h: 62, tipX: 24, tipY: 54 };   /* 无批注时的画布与钉尖位置 */
 const PIN_FONT = 12.5;
 
