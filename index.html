@@ -382,6 +382,70 @@ const CATS = {
 };
 
 const SITES = [
+  /* 后续查漏：景区参考点不可当作寺观确址 */
+  {
+    "id": "gx-nanning-guanyin",
+    "prov": "guangxi",
+    "cat": "temple",
+    "name": "南宁观音禅寺",
+    "person": "观音信仰",
+    "role": "佛教寺院 · 青秀山",
+    "city": "广西 · 南宁",
+    "address": "南宁市青秀山风景区（照片拍摄地点附近，位置近似）",
+    "lat": 22.788316,
+    "lng": 108.394762,
+    "desc": [
+      "观音禅寺位于青秀山，相传其渊源可追溯到宋代；现存寺院建筑为近现代修建，不能视为宋代原构。",
+      "图钉采用青秀山观音禅寺照片的拍摄位置，仅作寺院附近近似参考，并非测绘寺址。资料：<a href=\"https://www.nanning.gov.cn/zjnn/nnly/t5122432.html\" target=\"_blank\" rel=\"noopener noreferrer\">南宁地方资料</a>、<a href=\"https://commons.wikimedia.org/wiki/File:南宁青秀山_-_观音禅寺_-_2023-07-17_01.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">照片定位</a>。"
+    ],
+    "hl": [
+      "青秀山佛寺",
+      "观音信仰",
+      "近现代建筑"
+    ]
+  },
+  {
+    "id": "hainan-dingan-yuchan",
+    "prov": "hainan",
+    "cat": "temple",
+    "name": "定安玉蟾宫",
+    "person": "白玉蟾",
+    "role": "道教宫观 · 文笔峰",
+    "city": "海南 · 定安",
+    "address": "定安县龙湖镇文笔峰景区（图钉为景区范围参考点，非道观确址）",
+    "lat": 19.552371,
+    "lng": 110.37215,
+    "desc": [
+      "玉蟾宫位于文笔峰，供奉道教南宗五祖白玉蟾；现有建筑为当代营建，白玉蟾归隐文笔峰是地方传统说法。",
+      "图钉采用文笔峰景区参考点，非玉蟾宫殿宇或入口位置；原始坐标系未明确，按WGS84近似转换，须进一步核实，不能用于导航。资料：<a href=\"https://dingan.hainan.gov.cn/dingan/daly/lyzx/201807/t20180723_1869470.html\" target=\"_blank\" rel=\"noopener noreferrer\">定安地方资料</a>、<a href=\"https://www.tripadvisor.com/Attraction_Review-g1372340-d1871059-Reviews-Wenbi_Peak_of_Hainan-Ding_an_County_Hainan.html\" target=\"_blank\" rel=\"noopener noreferrer\">景区位置参考</a>。"
+    ],
+    "hl": [
+      "道教南宗",
+      "白玉蟾",
+      "文笔峰景区范围"
+    ]
+  },
+  {
+    "id": "hainan-wanning-chaoyin",
+    "prov": "hainan",
+    "cat": "temple",
+    "name": "万宁潮音寺",
+    "person": "李纲 · 费孝通",
+    "role": "佛教寺院 · 东山岭",
+    "city": "海南 · 万宁",
+    "address": "万宁市东山岭景区（图钉为景区范围参考点，非寺院确址）",
+    "lat": 18.800558,
+    "lng": 110.433968,
+    "desc": [
+      "潮音寺位于东山岭第一峰西面山腰，资料记其前身为宋代灵照堂，后经扩建、重建。寺内有纪念李纲的祠堂；李纲是否实际到访万宁仍有疑问。",
+      "费孝通1985年游东山岭所作诗句刻于重建的潮音寺前墙。图钉采用维基导游东山岭景区位置，非潮音寺坐标，不能用于寺院导航，确址待查。资料：<a href=\"http://hi.people.com.cn/n2/2020/0106/c231190-33691634.html\" target=\"_blank\" rel=\"noopener noreferrer\">李纲与寺院</a>、<a href=\"http://www.hi.chinanews.com.cn/hnnew/2022-09-07/653049.html\" target=\"_blank\" rel=\"noopener noreferrer\">费孝通题诗</a>、<a href=\"https://en.wikivoyage.org/wiki/Wanning\" target=\"_blank\" rel=\"noopener noreferrer\">景区位置参考</a>。"
+    ],
+    "hl": [
+      "宋代灵照堂",
+      "李纲纪念",
+      "费孝通题诗"
+    ]
+  },
   /* 广西、海南寺观补遗：坐标为近似值，部分仍待复核 */
   {
     "id": "gx-guiping-longhua",
@@ -498,11 +562,11 @@ const SITES = [
     "role": "佛教寺院 · 龙华塔",
     "city": "上海 · 徐汇",
     "address": "徐汇区龙华路龙华寺（位置为近似标注）",
-    "lat": 31.170742,
-    "lng": 121.455844,
+    "lat": 31.174222,
+    "lng": 121.451971,
     "desc": [
       "龙华寺相传创于三国，历代屡毁屡建，现存寺院建筑主要经清光绪年间修复。寺外龙华塔的现存结构可追溯至北宋，也历经整修。",
-      "清顺治年间禅师韬明任住持；近现代明旸法师曾任龙华寺方丈。寺院与当地龙华庙会、钟声习俗相联系。 资料：<a href=\"https://zh.wikipedia.org/wiki/龙华寺_(上海)\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
+      "清顺治年间禅师韬明任住持；近现代明旸法师曾任龙华寺方丈。寺院与当地龙华庙会、钟声习俗相联系。图钉依据龙华寺山门照片的拍摄位置，属近似参考而非测绘坐标。 资料：<a href=\"https://zh.wikipedia.org/wiki/龙华寺_(上海)\" target=\"_blank\" rel=\"noopener noreferrer\">历史与建筑</a>。"
     ],
     "hl": [
       "龙华塔与寺院",
@@ -12202,11 +12266,12 @@ const MODERN_WRITING_KEYS = {
 /* ================= 实景照片（维基共享资源，构建脚本注入） ================= */
 /* ==PHOTOS-START== */
 const PHOTOS = {
+  "gx-nanning-guanyin": [{"src": "https://upload.wikimedia.org/wikipedia/commons/6/69/%E5%8D%97%E5%AE%81%E9%9D%92%E7%A7%80%E5%B1%B1_-_%E8%A7%82%E9%9F%B3%E7%A6%85%E5%AF%BA_-_2023-07-17_01.jpg", "cap": "南宁观音禅寺（外站图片）", "credit": "瑞丽江的河水 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:南宁青秀山_-_观音禅寺_-_2023-07-17_01.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "gx-guiping-longhua": [{"src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Longhua_Temple_%28Guiping%29.jpg", "cap": "桂平西山龙华寺（外站图片）", "credit": "STW932 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Longhua_Temple_(Guiping).jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "gx-guiping-xishian": [{"src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Xishi_Nunnery.jpg", "cap": "洗石庵主殿（外站图片）", "credit": "STW932 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Xishi_Nunnery.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "gx-guigang-nanshansi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/4/40/Nanshan_Temple_Guigang_%281%29.jpg", "cap": "贵港南山寺（外站图片）", "credit": "STW932 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Nanshan_Temple_Guigang_(1).jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "hainan-sanya-nanshansi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/6/60/%E4%B8%89%E4%BA%9A%E5%8D%97%E5%B1%B1%E5%AF%BA_-_panoramio_%281%29.jpg", "cap": "三亚南山寺（外站图片）", "credit": "江上清风1961 · CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File:三亚南山寺_-_panoramio_(1).jpg", "license": "https://creativecommons.org/licenses/by/3.0/"}],
-  "hainan-haikou-tianhou": [{"src": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Entrance_of_Haikou_Tianhou_Palace.jpg", "cap": "海口天后宫入口（外站图片）", "credit": "JULIANISME · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Entrance_of_Haikou_Tianhou_Palace.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
+  "hainan-haikou-tianhou": [{"src": "images/photos/haikou-tianhou.jpg", "cap": "海口天后宫入口", "credit": "JULIANISME · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Entrance_of_Haikou_Tianhou_Palace.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "sh-longhua": [{"src": "https://upload.wikimedia.org/wikipedia/commons/4/44/Shanghai_Longhua_Si_2016.08.21_08-51-22.jpg", "cap": "龙华寺山门（外站图片）", "credit": "Zhangzhugang · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Longhua_Si_2016.08.21_08-51-22.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "jl-banruosi": [{"src": "images/photos/changchun-banruo.jpg", "cap": "般若寺山门（缩图）", "credit": "HMGiovanniV · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Shanmen,_Bore_Temple,_Changchun_April_2024.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "ah-huachengsi": [{"src": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Huacheng_Temple_04.jpg", "cap": "化城寺山门（外站图片）", "credit": "WQL · CC0", "source": "https://commons.wikimedia.org/wiki/File:Huacheng_Temple_04.jpg", "license": "https://creativecommons.org/publicdomain/zero/1.0/"}],
@@ -12217,7 +12282,7 @@ const PHOTOS = {
   "fj-yongquan": [{"src": "images/photos/fuzhou-yongquan.jpg", "cap": "鼓山涌泉寺（缩图）", "credit": "Zhangzhugang · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Fuzhou_Yongquan_Si_2019.03.12_14-17-34.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "sx-daxingshan": [{"src": "images/photos/xian-daxingshan.jpg", "cap": "大兴善寺大雄宝殿（缩图）", "credit": "木靈芝 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:大兴善寺大雄宝殿.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],
   "js-qixiasi": [{"src": "images/photos/nanjing-qixiasi.jpg", "cap": "栖霞寺（缩图）", "credit": "権作 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Qixiasi05.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
-  "hk-polin": [{"src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Polintemple.JPG", "cap": "宝莲禅寺（外站图片）", "credit": "Helanhuaren · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Polintemple.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
+  "hk-polin": [{"src": "images/photos/hongkong-polin-interior.jpg", "cap": "宝莲禅寺大雄宝殿内部", "credit": "Mk2010 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Main_Shrine,_Po_Lin_Monastery_(Hong_Kong).jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "fengguosi-yixian": [{"src": "images/photos/fengguosi-hall.jpg", "cap": "奉国寺辽代大雄殿（缩图）", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_2.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}, {"src": "images/photos/fengguosi-buddha.jpg", "cap": "大雄殿内佛像", "credit": "Zeus1234 · CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Fengguo_Temple_3.JPG", "license": "https://creativecommons.org/licenses/by-sa/3.0/"}],
   "beijing-baiyunguan": [{"src": "images/photos/baiyunguan.jpg", "cap": "白云观牌楼（缩图）", "credit": "Gene Zhang · CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:WhiteCloudpic1.jpg", "license": "https://creativecommons.org/licenses/by/2.0/"}],
   "wutai-foguangsi": [{"src": "images/photos/foguangsi.jpg", "cap": "佛光寺东大殿（缩图）", "credit": "Patrick20242023 · CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Foguang_temple.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}],

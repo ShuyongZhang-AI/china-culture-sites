@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const crypto = require('node:crypto');
 const html = fs.readFileSync('index.html', 'utf8');
 const data = vm.runInNewContext(html.slice(html.indexOf('const CATS ='), html.indexOf('const SUPPLEMENTAL_WRITINGS =')) + ';({ CATS, SITES, PROV_ORDER, REGIONS })');
 assert.equal(data.CATS.temple.label, '寺庙·道观');
@@ -24,9 +25,27 @@ for (const id of added) {
   assert(photos[id]?.length, id);
   for (const photo of photos[id]) {
     assert(photo.credit && photo.source?.startsWith('https://commons.wikimedia.org/wiki/File:') && photo.license?.startsWith('https://creativecommons.org/licenses/'), id);
-    assert(photo.src.startsWith('https://upload.wikimedia.org/'), id);
+    if (photo.src.startsWith('images/photos/')) {
+      const image = fs.readFileSync(photo.src);
+      assert.equal(image.subarray(0, 3).toString('hex'), 'ffd8ff', id);
+    } else assert(photo.src.startsWith('https://upload.wikimedia.org/'), id);
   }
 }
+for (const id of ['gx-nanning-guanyin', 'hainan-dingan-yuchan', 'hainan-wanning-chaoyin']) {
+  const site = data.SITES.find(s => s.id === id);
+  assert(site && site.cat === 'temple' && site.desc.join('').includes('资料：'), id);
+}
+for (const id of ['hainan-dingan-yuchan', 'hainan-wanning-chaoyin']) {
+  const site = data.SITES.find(s => s.id === id);
+  assert(site.address.includes('景区范围参考点') && site.desc.join('').includes('非'), id);
+}
+assert.deepEqual([data.SITES.find(s=>s.id==='sh-longhua').lat, data.SITES.find(s=>s.id==='sh-longhua').lng], [31.174222, 121.451971]);
+for (const [id, hash] of [['hainan-haikou-tianhou','7f516028e88ca98de6e8ae5405425e3d28612030'], ['hk-polin','27005bd5370d763ee3045fb8ea51dffb9a5a2deb']]) {
+  const photo = photos[id][0];
+  assert(photo.credit && photo.source && photo.license);
+  assert.equal(crypto.createHash('sha1').update(fs.readFileSync(photo.src)).digest('hex'), hash, id);
+}
+assert(photos['gx-nanning-guanyin'][0].source.includes('commons.wikimedia.org/wiki/File:'));
 assert.equal(data.SITES.find(s => s.id === 'hainan-nanshan').cat, 'culture');
 assert.notEqual(data.SITES.find(s => s.id === 'hainan-nanshan').lat, data.SITES.find(s => s.id === 'hainan-sanya-nanshansi').lat);
 for (const id of ['xj-aitigaer','qh-dongguan','yn-cizhong','gs-mogao']) assert.notEqual(data.SITES.find(s=>s.id===id).cat, 'temple', id);
