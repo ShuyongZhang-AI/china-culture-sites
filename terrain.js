@@ -70,7 +70,7 @@ function createTerrainMap(center, zoom) {
         {id:'basemap',type:'raster',source:'osm'},
         {id:'shading',type:'hillshade',source:'elevation',paint:{'hillshade-shadow-color':'#596253'}},
         {id:'sites',type:'circle',source:'cultural-sites',paint:{
-          'circle-color':['match',['get','category'],'memorial','#a93526','tomb','#3f5d4e','culture','#2f6d8c','temple','#8854a3','#555555'],
+          'circle-color':['match',['get','category'],'memorial','#a93526','tomb','#3f5d4e','culture','#2f6d8c','temple','#8854a3','grotto','#bd7725','#555555'],
           'circle-radius':['case',['get','selected'],10,7],
           'circle-stroke-color':'#ffffff','circle-stroke-width':2,'circle-opacity':0.95
         }}
