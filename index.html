@@ -393,10 +393,96 @@ const CATS = {
   tomb:     { label: '墓地·陵园', color: '#3f5d4e' },
   culture:  { label: '文化场所',   color: '#2f6d8c' },
   temple:   { label: '寺庙·道观', color: '#8854a3' },
-  grotto:   { label: '洞窟·石刻', color: '#bd7725' },
+  grotto:   { label: '洞窟·摩崖', color: '#bd7725' },
 };
 
 const SITES = [
+  /* 附近遗址独立成点；同一遗址不重复。 */
+  {
+    "id": "jiangsu-qixia-qianfo",
+    "prov": "jiangsu",
+    "name": "南京栖霞山千佛岩石窟",
+    "person": "南朝石窟工匠",
+    "role": "南朝石窟 · 栖霞寺东侧",
+    "city": "江苏 · 南京",
+    "address": "南京市栖霞区栖霞山栖霞寺东侧（石窟范围参考点，坐标近似）",
+    "desc": [
+      "栖霞山千佛岩又名千佛崖，位于南京栖霞寺东侧山崖，始凿于南朝，后世亦有增刻。它是重要的江南石窟造像遗存。",
+      "石窟与栖霞寺相邻，寺院条目仍保留在寺观分类；南京千佛岩与广元千佛崖、济南神通寺千佛崖是不同地点。资料：<a href=\"http://dh.dha.ac.cn/Journal/Article?id=23437&amp;table=DHXKEYWORDCJFD_METADATA\" target=\"_blank\" rel=\"noopener noreferrer\">敦煌研究院文献摘要</a>；<a href=\"https://zh.wikipedia.org/wiki/千佛崖石窟_(南京)\" target=\"_blank\" rel=\"noopener noreferrer\">坐标参考</a>。"
+    ],
+    "hl": [
+      "南朝摩崖石窟",
+      "紧邻南京栖霞寺",
+      "不同于广元及济南千佛崖"
+    ],
+    "cat": "grotto",
+    "lat": 32.15144,
+    "lng": 118.963179
+  },
+  {
+    "id": "zhejiang-feilaifeng",
+    "prov": "zhejiang",
+    "name": "杭州飞来峰摩崖造像",
+    "person": "五代至元代石刻工匠",
+    "role": "五代至元摩崖造像",
+    "city": "浙江 · 杭州",
+    "address": "杭州市西湖区飞来峰、冷泉溪一带（造像范围参考点，坐标近似）",
+    "desc": [
+      "飞来峰造像位于杭州灵隐寺前，分布于青林洞、玉乳洞等洞窟和沿溪岩壁，保存五代至元代造像。",
+      "造像中有南宋弥勒及元代佛教题材；飞来峰与附近灵隐寺各有独立的文化遗存，灵隐寺仍在寺观分类中。资料：<a href=\"https://wbdl.hzwbzx.cn/house?id=3\" target=\"_blank\" rel=\"noopener noreferrer\">杭州文保导览</a>；<a href=\"https://zh.wikipedia.org/wiki/飞来峰造像\" target=\"_blank\" rel=\"noopener noreferrer\">坐标参考</a>。"
+    ],
+    "hl": [
+      "五代至元摩崖造像",
+      "青林洞及冷泉溪",
+      "邻近灵隐寺"
+    ],
+    "cat": "grotto",
+    "lat": 30.239947,
+    "lng": 120.103138
+  },
+  {
+    "id": "shandong-shentong-qianfo",
+    "prov": "shandong",
+    "name": "济南神通寺千佛崖造像",
+    "person": "唐代造像工匠",
+    "role": "唐代摩崖造像 · 神通寺遗址",
+    "city": "山东 · 济南",
+    "address": "济南市历城区柳埠神通寺遗址白虎山东麓（造像区参考点，坐标近似）",
+    "desc": [
+      "济南神通寺千佛崖位于历城区柳埠神通寺遗址附近白虎山石壁，保存以唐代为主的摩崖龛窟和造像题记。",
+      "它与南京栖霞山千佛岩、四川广元千佛崖，以及济南市区千佛山景区，均非同一地点。资料与位置：<a href=\"https://zh.wikipedia.org/wiki/千佛崖造像_(济南)\" target=\"_blank\" rel=\"noopener noreferrer\">千佛崖造像（济南）</a>。"
+    ],
+    "hl": [
+      "神通寺遗址附近",
+      "唐代摩崖造像",
+      "与广元、南京同名石窟不同"
+    ],
+    "cat": "grotto",
+    "lat": 36.4545,
+    "lng": 117.133336
+  },
+  {
+    "id": "shandong-taishan-jingshiyu",
+    "prov": "shandong",
+    "name": "泰山经石峪摩崖刻经",
+    "person": "北朝刻经工匠",
+    "role": "北齐摩崖刻经 · 金刚经",
+    "city": "山东 · 泰安",
+    "address": "山东泰安泰山斗母宫东北经石峪（刻经区参考点，坐标近似）",
+    "desc": [
+      "泰山经石峪位于斗母宫东北山谷，天然岩坪上刻有《金刚般若波罗蜜经》经文，通常认为属北齐时期。",
+      "刻经是泰山石刻重要组成部分；泰山整体景区仍保留在文化场所分类，本点专指经石峪刻经区域。资料：<a href=\"https://shandong-chorography.org/database/b9/section/13/article/522/\" target=\"_blank\" rel=\"noopener noreferrer\">山东地情档案</a>。"
+    ],
+    "hl": [
+      "北齐大字摩崖刻经",
+      "金刚般若波罗蜜经",
+      "泰山石刻的重要部分"
+    ],
+    "cat": "grotto",
+    "lat": 36.225251,
+    "lng": 117.123719
+  },
+
   /* 石窟石刻补充：坐标为近似参考点 */
   {
     "id": "gs-yulinku",
@@ -4758,17 +4844,14 @@ const SITES = [
     hl: ['元朝夏都 / 世界文化遗产', '"Xanadu"的原型', '三重城垣格局']
   },
   {
-    id: 'nm-gaxian', prov: 'neimenggu', cat: 'culture',
+    id: 'nm-gaxian', prov: 'neimenggu', cat: 'grotto',
     name: '嘎仙洞遗址',
     person: '拓跋鲜卑',
     role: '鲜卑石室 / 北魏祖庙',
-    city: '呼伦贝尔 · 鄂伦春', address: '内蒙古呼伦贝尔市鄂伦春自治旗阿里河镇',
-    lat: 50.72, lng: 123.65,
-    desc: [
-      '嘎仙洞位于大兴安岭北段的一处花岗岩峭壁上，洞口高二十余米，洞深近百米，可容数千人。1980年，考古学家在洞内石壁上发现了北魏太平真君四年（443）的祝文刻辞，证实这里就是《魏书》记载的拓跋鲜卑祖庙石室。',
-      '刻辞共二百零一字，是北魏太武帝派中书侍郎李敞来此祭祖时凿刻的，与史书所载完全吻合，解决了鲜卑起源地的千年疑问。拓跋鲜卑从大兴安岭走出，经呼伦贝尔草原南迁，最终建立北魏、统一北方。洞外的密林与溪流仍是大兴安岭最原始的样子。'
-    ],
-    hl: ['北魏祝文摩崖刻辞', '拓跋鲜卑祖庙石室', '大兴安岭原始林']
+    city: '呼伦贝尔 · 鄂伦春', address: '内蒙古呼伦贝尔鄂伦春自治旗阿里河镇西北嘎仙洞（洞口参考点，坐标近似）',
+    lat: 50.632138, lng: 123.611406,
+    desc: ["嘎仙洞位于大兴安岭北部，是天然洞穴与重要古遗址。洞壁保存北魏太平真君四年（443年）祭祖祝文摩崖刻辞。","1980年发现的刻辞与《魏书》相关记载相吻合，是研究北魏祭祖活动的重要材料；拓跋鲜卑早期起源问题仍有学术讨论。资料：<a href=\"https://zh.wikipedia.org/wiki/嘎仙洞遗址\" target=\"_blank\" rel=\"noopener noreferrer\">遗址与坐标参考</a>。"],
+    hl: ["北魏祝文摩崖刻辞","天然洞穴与遗址","拓跋鲜卑历史研究"]
   },
   {
     id: 'nm-heicheng', prov: 'neimenggu', cat: 'culture',
@@ -5449,17 +5532,14 @@ const SITES = [
     hl: ['家家有画室', '唐卡的起稿与描金', '清代殿宇彩绘']
   },
   {
-    id: 'qh-wencheng', prov: 'qinghai', cat: 'culture',
-    name: '文成公主庙',
+    id: 'qh-wencheng', prov: 'qinghai', cat: 'grotto',
+    name: '玉树文成公主庙（贝大日如来佛石窟）',
     person: '文成公主',
     role: '唐蕃古道上唯一的摩崖佛像群',
-    city: '玉树', address: '青海玉树藏族自治州玉树市结古镇贝纳沟',
+    city: '玉树', address: '青海玉树市巴塘乡贝纳沟文成公主庙（既有坐标待复核，仅作近似参考）',
     lat: 32.8963, lng: 97.0725,
-    desc: [
-      '文成公主庙位于结古镇以南约二十公里的贝纳沟，相传文成公主进藏途经此地，命工匠在崖壁上凿刻佛像，后人在此建庙覆盖保护。庙内的九尊摩崖造像凿于唐代，主尊大日如来高约七米，两侧分立八尊菩萨。',
-      '造像衣纹流畅，面容丰润，带有明显的唐代风格，是唐蕃古道沿线保存最完整的唐代佛教石刻之一。庙宇依崖而建，三层重檐，藏语称"那巴囊则拉康"。每年藏历四月与九月，周围牧民会来此转经、献哈达。'
-    ],
-    hl: ['唐代九尊摩崖造像', '唐蕃古道上的石刻', '贝纳沟的转经']
+    desc: ["贝大日如来佛石窟寺俗称文成公主庙，位于玉树贝纳沟。佛堂依崖而建，保存大日如来及八尊菩萨摩崖造像，也有汉藏经文刻石。","有关文成公主亲自主持开凿的说法属流传故事，确切营建过程仍待研究。贝大日如来佛石窟寺与勒巴沟摩崖共同列为全国重点文物保护单位，但并非同一具体位置。资料：<a href=\"https://finance.sina.com.cn/jjxw/2024-02-26/doc-inakipak7632166.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">北京日报报道</a>。"],
+    hl: ["大日如来与八菩萨","贝纳沟摩崖与佛堂","文成公主相关传说"]
   },
   {
     id: 'qh-jiegu', prov: 'qinghai', cat: 'temple',
@@ -5751,17 +5831,14 @@ const SITES = [
     hl: ['三千年不褪的毛织物', '青铜时代干尸', '戈壁台地上的墓坑原貌']
   },
   {
-    id: 'xj-baiyanggou', prov: 'xinjiang', cat: 'culture',
+    id: 'xj-baiyanggou', prov: 'xinjiang', cat: 'grotto',
     name: '白杨沟佛寺遗址',
     person: '——',
     role: '唐代佛教寺院遗址',
-    city: '哈密', address: '新疆哈密市伊州区柳树泉农场白杨沟',
-    lat: 43.0167, lng: 93.35,
-    desc: [
-      '白杨沟佛寺在哈密西面的天山南麓，一条小河从沟中流出，两岸黄土崖上散布着十余处石窟与地面寺院遗址，时代自唐延续到元。这里曾是伊州（哈密）佛教的要地，玄奘西行经过伊州时，当地僧人曾在此讲经。',
-      '遗址中最醒目的是沟东的一座大型土坯佛塔与大殿残基，塔身残高约10米，外面原来包着泥塑，如今只剩土芯。洞窟内的壁画大多剥落，还能看出千佛的排列与供养人的轮廓。沟里长着杨树与芦苇，与周围的荒山形成强烈对比——寺院选址的逻辑，一千多年后仍然有效。'
-    ],
-    hl: ['土坯大塔与大殿残基', '残存千佛壁画', '伊州佛教与玄奘过境']
+    city: '哈密', address: '新疆哈密市伊州区白杨沟佛寺遗址（遗址群参考点，坐标近似）',
+    lat: 43.016991, lng: 92.983034,
+    desc: ["白杨沟佛寺遗址位于新疆哈密白杨河流域，包含沿崖开凿洞窟和土坯建筑等遗存，反映唐代佛教寺院与洞窟相结合的布局。","遗址群范围较大，地图点为近似参考位置，并非每处洞窟所在；玄奘在此讲经的说法可作为地方传说看待。资料：<a href=\"https://www.silkroads.org.cn/portal.php?mod=view&amp;aid=16509\" target=\"_blank\" rel=\"noopener noreferrer\">国际古迹遗址理事会西安国际保护中心</a>；<a href=\"https://zh.wikipedia.org/wiki/白杨沟佛寺遗址\" target=\"_blank\" rel=\"noopener noreferrer\">坐标参考</a>。"],
+    hl: ["白杨河流域佛寺遗址","崖窟与土坯建筑","壁画残迹"]
   },
   {
     id: 'xj-beiting', prov: 'xinjiang', cat: 'culture',
@@ -5972,17 +6049,14 @@ const SITES = [
     hl: ['峡谷石壁与"襟山带河"石刻', '清代关墙残迹', '岑参边塞诗中的关隘']
   },
   {
-    id: 'xj-qigexing', prov: 'xinjiang', cat: 'culture',
+    id: 'xj-qigexing', prov: 'xinjiang', cat: 'grotto',
     name: '七个星佛寺遗址',
     person: '——',
     role: '焉耆国佛教中心 / 晋唐寺院群',
-    city: '巴音郭楞', address: '新疆巴州焉耆县七个星镇',
-    lat: 41.9316, lng: 86.3457,
-    desc: [
-      '七个星佛寺在焉耆县西南，是古代焉耆国的佛教中心，时代从晋到唐，延续数百年。遗址分南北两区：南区是地面寺院，残存佛塔、大殿基址与僧房；北区是石窟，开凿在霍拉山的断崖上，现存洞窟十余个。',
-      '20世纪初，德国与俄国探险队在此掠走大量文物，包括梵文、吐火罗文（焉耆语）写本与壁画。吐火罗语是印欧语系最东支的两种方言之一，只在塔里木盆地北缘使用过，焉耆语写本的主要出土地就在这里。遗址现在是一片土黄色的残基，佛塔的塔基还能看出方形塔院的结构，远处的霍拉山是赭红色的。'
-    ],
-    hl: ['焉耆语（吐火罗文）写本出土地', '地面寺院与石窟两区', '霍拉山下的塔院残基']
+    city: '巴音郭楞', address: '新疆巴州焉耆县七个星镇霍拉山东麓（地面遗址参考点，坐标近似）',
+    lat: 41.933113, lng: 86.348291,
+    desc: ["七个星佛寺遗址位于焉耆县霍拉山东麓，由地面寺院遗址与洞窟构成。地面遗址以泉沟分为南北两区，洞窟位于寺院西北的山腰；地图标记为地面遗址近似点，不是各洞窟位置。","遗址始于两晋、盛于隋唐，出土佛教造像、壁画和焉耆语文书等，是研究丝路文化交流的重要遗存。资料：<a href=\"https://www.xjyq.gov.cn/xjyqx/c118406/202412/18efc674529e480992eb5840f7a5204d.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">焉耆县政府</a>；<a href=\"https://www.pusa123.com/pusa/news/fo/38624.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">洞窟位置介绍</a>。"],
+    hl: ["地面佛寺与洞窟遗址","焉耆语文书","霍拉山东麓"]
   },
   {
     id: 'xj-kezier', prov: 'xinjiang', cat: 'grotto',
@@ -8038,31 +8112,24 @@ const SITES = [
     hl: ['《登幽州台歌》诞生地', '清代读书堂与感遇亭', '金华山玉京观']
   },
   {
-    id: 'sc-huangzesi', prov: 'sichuan', cat: 'culture',
-    name: '皇泽寺',
+    id: 'sc-huangzesi', prov: 'sichuan', cat: 'grotto',
+    name: '广元皇泽寺摩崖造像',
     person: '武则天（624—705）',
     role: '武则天祀庙 / 摩崖造像',
-    city: '广元', address: '四川省广元市利州区上西坝',
-    lat: 32.4333, lng: 105.8333,
-    desc: [
-      '广元是武则天的出生地，她的父亲武士彟在贞观年间任利州都督。皇泽寺始建于北魏晚期，原名乌奴寺，唐代因武则天称帝，取"皇恩浩荡、泽及故里"之意改名皇泽寺，寺内供她的真容像，是国内唯一一尊武则天石刻像。',
-      '寺依乌龙山、面临嘉陵江，现存大佛楼、则天殿、吕祖阁、五佛亭、小南海等。则天殿里的武后石像高约1.8米，头戴宝冠，身着袈裟式外衣，作比丘尼装扮——她曾在感业寺为尼，这尊像就按那段经历来塑。寺后崖面有五十余龛摩崖造像，其中大佛窟开凿于初唐，主尊阿弥陀佛高约六米，两侧的菩萨与力士保存完好，龛后的天龙八部浮雕尤其精致。每年农历正月二十三有"女儿节"，纪念武则天。'
-    ],
-    hl: ['唯一的武则天石刻真容像', '初唐大佛窟与天龙八部', '正月二十三女儿节']
+    city: '广元', address: '四川广元市利州区嘉陵江西岸皇泽寺（窟区参考点，坐标近似）',
+    lat: 32.438771, lng: 105.814877,
+    desc: ["皇泽寺位于广元嘉陵江西岸，寺后崖壁保存南北朝至唐宋等时期的造像，是首批全国重点文物保护单位。这里与嘉陵江对岸的广元千佛崖是两处不同地点。","造像包括中心柱窟和大佛窟，窟内造像及天龙八部浮雕为研究巴蜀石窟艺术提供资料。资料：<a href=\"https://www.lzq.gov.cn/news/show/20181023214508984.html\" target=\"_blank\" rel=\"noopener noreferrer\">广元利州区政府</a>；<a href=\"https://zh.wikipedia.org/wiki/皇泽寺摩崖造像\" target=\"_blank\" rel=\"noopener noreferrer\">坐标参考</a>。"],
+    hl: ["嘉陵江西岸皇泽寺","中心柱窟与大佛窟","与对岸千佛崖不同地点"]
   },
   {
     id: 'sc-qianfoya', prov: 'sichuan', cat: 'grotto',
-    name: '千佛崖摩崖造像',
+    name: '广元千佛崖摩崖造像（千佛崖风景区）',
     person: '——',
     role: '四川规模最大的石窟群 / 南北朝至唐',
     city: '广元', address: '四川广元市利州区嘉陵江东岸千佛崖（拍摄位置附近，坐标近似）',
     lat: 32.472792, lng: 105.847754,
-    desc: [
-      '资料提示：本条沿用部分既有介绍，具体窟号、年代和细节仍待进一步核查。',
-      '千佛崖在嘉陵江东岸的崖壁上，南北长约四百米，现存窟龛四百余个、造像七千余尊，是四川规模最大的石窟群。开凿始于北魏晚期，历经西魏、北周、隋、唐、宋，唐代最盛，因为广元是金牛道入蜀的第一站，往来的人多。',
-      '造像以唐代的居多，题材有释迦、阿弥陀、弥勒、观音、地藏、药师佛，还有净土变相。大云古洞是最大的一窟，开凿于初唐，窟内主尊为弥勒佛，两侧列二弟子、二菩萨、二天王，窟顶刻着莲花与飞天。菩提瑞像窟的菩萨像头戴高冠，璎珞繁复，是盛唐的手法。1930年代修川陕公路时炸掉了一批，剩下的沿崖排开，栈道贴着崖壁走，一侧是佛，一侧是江。'
-    ],
-    hl: ['四百余窟龛七千尊造像', '大云古洞唐代弥勒', '嘉陵江畔的崖壁栈道']
+    desc: ["广元千佛崖风景区位于四川省广元市利州区嘉陵江东岸，其核心为千佛崖摩崖造像，与南京栖霞山千佛岩、济南神通寺千佛崖并非同一地点。","据广元市千佛崖石刻艺术博物馆介绍，石窟始凿于北魏晚期，唐代兴盛，历代续凿；大云古洞位于崖壁中心，开凿于唐开元年间。资料：<a href=\"https://wwj.sc.gov.cn/scwwj/gys/2020/5/14/e26bc374e0df48f7a5073492f0612dd1.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">四川省文物局·大云古洞简介</a>。"],
+    hl: ["千佛崖风景区与摩崖造像为同一地点","唐代大云古洞","嘉陵江东岸金牛古道"]
   },
   {
     id: 'sc-jianmenguan', prov: 'sichuan', cat: 'culture',
@@ -8880,17 +8947,14 @@ const SITES = [
     hl: ['蒙哥殒命的城下', '"上帝折鞭处"', '九口锅火药遗址']
   },
   {
-    id: 'cq-laitan', prov: 'chongqing', cat: 'culture',
-    name: '涞滩古镇（二佛寺）',
+    id: 'cq-laitan', prov: 'chongqing', cat: 'grotto',
+    name: '涞滩古镇（二佛寺摩崖造像）',
     person: '——',
     role: '宋代摩崖造像 / 渠江边的寨堡',
-    city: '重庆', address: '重庆市合川区涞滩镇',
-    lat: 30.1667, lng: 106.3833,
-    desc: [
-      '涞滩在合川东北的渠江边，宋代形成场镇，清代为防匪患筑寨，寨墙周长约一千米，开四门，现在还留着三道。镇上的房子沿山坡而建，青石板路窄而陡，两侧是木构铺面，瓮城是清代原物。',
-      '镇外的二佛寺是核心，寺依鹫峰山崖而建，现存龛窟四十余个、造像一千七百余尊，开凿于唐末至南宋，主尊是一尊高12.5米的释迦牟尼坐像，因为比乐山大佛小，被称为"二佛"。下殿的造像群最精彩，一尊主佛两侧列着五百余尊小像，层层叠叠布满整面崖壁。寺前的渠江水面宽阔，江边有渡口，夏天很多人来游泳。'
-    ],
-    hl: ['12.5 米"二佛"', '下殿五百罗汉崖壁', '清代瓮城与寨墙']
+    city: '重庆', address: '重庆合川区涞滩古镇鹫峰山二佛寺（造像区参考点，坐标近似）',
+    lat: 30.174821, lng: 106.494858,
+    desc: ["涞滩古镇位于重庆合川渠江畔。古镇二佛寺分上、下殿，下殿依鹫峰山崖开凿的摩崖造像是宋代石刻的重要遗存；本条同时介绍古镇与寺内造像，不重复设点。","重庆市民政局介绍，二佛寺造像有释迦牟尼大佛及众多佛教人物、罗汉群像。资料：<a href=\"https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202402/t20240204_12900009.html\" target=\"_blank\" rel=\"noopener noreferrer\">重庆市民政局</a>；<a href=\"https://zh.wikipedia.org/wiki/涞滩二佛寺摩崖造像\" target=\"_blank\" rel=\"noopener noreferrer\">造像坐标</a>。"],
+    hl: ["二佛寺摩崖造像","宋代佛教题材","涞滩古镇与鹫峰山"]
   },
   {
     id: 'cq-jinyunsi', prov: 'chongqing', cat: 'temple',
@@ -9036,17 +9100,14 @@ const SITES = [
     hl: ['"长滩子大院"清代院落', '杨闇公"三三一"殉难', '双江古镇青石板街']
   },
   {
-    id: 'cq-tongnan-dafo', prov: 'chongqing', cat: 'temple',
-    name: '潼南大佛寺',
+    id: 'cq-tongnan-dafo', prov: 'chongqing', cat: 'grotto',
+    name: '潼南大佛寺摩崖造像',
     person: '——',
     role: '唐代摩崖弥勒大佛 / "八丈金仙"',
-    city: '重庆', address: '重庆市潼南区梓潼街道定明山',
-    lat: 30.1833, lng: 105.8167,
-    desc: [
-      '潼南大佛寺在城西定明山下，涪江从寺前流过。寺内有一尊依崖凿成的弥勒佛坐像，高18.43米，因为旧制八丈，被称为"八丈金仙"。造像始凿于唐咸通末年（约873年），北宋靖康元年（1126年）才完成佛首，前后二百五十余年，是重庆地区最大的摩崖佛像。',
-      '大佛外面原有一座七檐歇山的木构覆阁，叫"大佛阁"，现存为清代重建，把整尊佛罩在屋里，从外面只看得到阁，进去抬头才见佛。佛的两侧崖壁上还有千佛龛与道教造像，佛、道共存于一崖。寺内的"顶天佛"字刻与黄庭坚的"涪翁"题记都在。定明山下的江边有一片石刻，涨水时被淹，退水时露出来。'
-    ],
-    hl: ['18 米"八丈金仙"', '七檐大佛阁', '佛道共处的崖壁']
+    city: '重庆', address: '重庆市潼南区梓潼街道定明山大佛寺（造像区参考点，坐标近似）',
+    lat: 30.186985, lng: 105.811147,
+    desc: ["潼南大佛寺位于涪江南岸定明山，寺内外保存摩崖大佛和历代佛、道等题材造像。寺院与造像为同一地点，本条不另设重复图钉。","大佛阁覆护的摩崖大佛开凿跨越唐宋；有关精确开凿年份及佛像身份的说法有差异。资料：<a href=\"https://news.qq.com/rain/a/20211013A0E04S00\" target=\"_blank\" rel=\"noopener noreferrer\">潼南区文管所相关报道</a>；<a href=\"https://zh.wikipedia.org/wiki/潼南大佛寺摩崖造像\" target=\"_blank\" rel=\"noopener noreferrer\">坐标参考</a>。"],
+    hl: ["大佛阁摩崖大佛","佛道造像与历代题刻","唐宋开凿的延续"]
   },
   {
     id: 'cq-qiushaoyun', prov: 'chongqing', cat: 'memorial',
@@ -14718,10 +14779,90 @@ Object.assign(PHOTOS, {
     }
   ]
 });
+/* 本轮补充地点暂用非实景插画，原记录图片未完成授权核对。 */
+Object.assign(PHOTOS, {
+  "cq-laitan": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "sc-huangzesi": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "qh-wencheng": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "xj-baiyanggou": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "xj-qigexing": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "cq-tongnan-dafo": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "nm-gaxian": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "jiangsu-qixia-qianfo": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "zhejiang-feilaifeng": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "shandong-shentong-qianfo": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ],
+  "shandong-taishan-jingshiyu": [
+    {
+      "src": "images/illustrations/grotto-clipart.png",
+      "cap": "通用洞窟摩崖剪贴画示意（非实景）",
+      "credit": "AI生成 · 非特定地点"
+    }
+  ]
+});
 /* ==PHOTOS-END== */
 
 /* ================= 自定义图标：大头钉（内联 SVG），右侧可带类别批注 ================= */
-const PIN_SHORT = { memorial: '纪念馆', tomb: '陵墓', culture: '文化', temple: '寺观', grotto: '石窟石刻' };
+const PIN_SHORT = { memorial: '纪念馆', tomb: '陵墓', culture: '文化', temple: '寺观', grotto: '洞窟摩崖' };
 const PIN_BASE = { w: 50, h: 62, tipX: 24, tipY: 54 };   /* 无批注时的画布与钉尖位置 */
 const PIN_FONT = 12.5;
 
